@@ -12,7 +12,7 @@
 <body>
 <nav aria-label="主导航"><div class="wrap"><a class="name" href="#about">白佳航</a><a href="#research">研究兴趣</a><a href="#ongoing">论文</a><a href="#experience">科研经历</a><a href="#education">教育经历</a><a href="#honors">竞赛与奖项</a><a class="language-switch" href="index.html" hreflang="en" lang="en">English</a><button hidden type="button" class="theme-switch" data-dark="深色模式" data-light="浅色模式"></button></div></nav>
 <main class="wrap">
-<header id="about"><div><h1>白佳航 <span lang="en">Jiahang Bai</span></h1><p class="role">本科生 · 吉林大学人工智能学院</p><p>我从大二开始在 <a href="https://www.dexmal.com/">Dexmal</a> 做 VLA 算法研究，最近结束了这段近一年的实习。从设计具身推理训练任务到在双臂机器人上跑实验，我花了近半年研究一个问题：机器人打开盒盖看了一眼，等盖子合上，刚才看到的东西还能帮它决定下一步怎么做吗？这个问题成了我的第一篇论文 <a href="#s2mem">S²Mem</a>。</p><div class="links"><a href="mailto:baijh2323@mails.jlu.edu.cn">邮箱</a><a href="https://github.com/JiahangBai">GitHub</a><a href="https://xhslink.cn/o/AUrNLGoAuPa" target="_blank" rel="noopener">小红书 · 北极狐</a><a href="assets/Jiahang_Bai_Research_CV.pdf?v=5f0488fb82" target="_blank" rel="noopener">CV(Nov,2027)</a><a href="#s2mem">代表工作</a></div></div><div class="photo"><img class="portrait" src="assets/portrait-mountains.jpg" alt="山谷中的白佳航" width="190" height="190"></div></header>
+<header id="about"><div><h1>白佳航 <span lang="en">Jiahang Bai</span></h1><p class="role">本科生 · 吉林大学人工智能学院</p><p>我从大二开始在 <a href="https://www.dexmal.com/">Dexmal</a> 做 VLA 算法研究，至今已有近一年。从设计具身推理训练任务到在双臂机器人上跑实验，我花了近半年研究一个问题：机器人打开盒盖看了一眼，等盖子合上，刚才看到的东西还能帮它决定下一步怎么做吗？这个问题成了我的第一篇论文 <a href="#s2mem">S²Mem</a>。</p><div class="links"><a href="mailto:baijh2323@mails.jlu.edu.cn">邮箱</a><a href="https://github.com/JiahangBai">GitHub</a><a href="https://xhslink.cn/o/AUrNLGoAuPa" target="_blank" rel="noopener">小红书 · 北极狐</a><a href="assets/Jiahang_Bai_Research_CV.pdf?v=5f0488fb82" target="_blank" rel="noopener">CV(Nov,2027)</a><a href="#s2mem">代表工作</a></div></div><div class="photo"><img class="portrait" src="assets/portrait-mountains.jpg" alt="山谷中的白佳航" width="190" height="190"></div></header>
 <section id="research">
 <h2>研究兴趣</h2>
 <article class="research"><h3>上下文扩展与情境学习</h3><p>S²Mem 研究的是机器人该记住什么。现在我想知道，如果上一次抓取失败，策略能从那次交互里学到什么？我希望随着可用上下文增加，机器人能在测试时利用最近几次尝试，调整下一步动作。</p></article>
@@ -23,8 +23,8 @@
 <article class="paper-row featured-paper" id="s2mem">
   <div>
     <h3>S²Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models</h3>
-    <p class="details"><strong>Jiahang Bai</strong>, Leyang Wang, Zixuan Huang, Wenxuan Guo, Xutao Sun, Kaixi Ying, Xiaowen Qin, Ze Chen, Erjin Zhou, Yixing Gao</p>
-    <p class="details">吉林大学 · Dexmal · 清华大学</p>
+    <p class="details"><strong>Jiahang Bai</strong><sup>1</sup>, Leyang Wang<sup>2,3</sup>, Zixuan Huang<sup>2,4</sup>, Wenxuan Guo<sup>2,5</sup>, Xutao Sun<sup>1</sup>, Kaixi Ying<sup>1</sup>, Xiaowen Qin<sup>1</sup>, Ze Chen<sup>2</sup>, Erjin Zhou<sup>2</sup>, Yixing Gao<sup>1</sup></p>
+    <p class="details">¹ 吉林大学 · ² Dexmal · ³ 中国科学技术大学 · ⁴ 香港城市大学 · ⁵ 清华大学</p>
     <p class="paper-status">CVPR 2027 在审 · 独立一作</p>
     <p class="paper-description">长程操作的关键线索往往只出现片刻，而多数示范动作只需当前画面，模型很少获得必须利用历史的监督信号。帧移出短时窗口时，S²Mem 根据该帧之后的本体运动决定是否将其写入长时记忆，再用事件对齐的掩蔽预测训练记忆查询恢复冻结的 DINOv2 特征。动作训练时冻结预训练 VLM 主干，用 LoRA 适配语言模型以减小表征漂移。</p>
     <dl class="paper-metrics">
@@ -45,14 +45,14 @@
 <section id="experience"><h2>科研经历</h2><article class="entry">
   <img class="logo" src="assets/dexmal.png" alt="Dexmal 标识" loading="lazy">
   <div>
-    <div class="entry-head"><h3><a href="https://www.dexmal.com/">Dexmal</a></h3><span class="date">2026 年 1—11 月</span></div>
+    <div class="entry-head"><h3><a href="https://www.dexmal.com/">Dexmal</a></h3><span class="date">2026.01 – 至今</span></div>
     <p>具身智能算法实习生</p>
     <p class="details">导师：<a href="https://openreview.net/profile?id=~Ze_Chen8">陈泽</a></p>
     <ul class="details internship-timeline">
-      <li><strong>1–2 月 · π₀ 采样蒸馏</strong> 探索如何通过去噪步数蒸馏加快动作生成。</li>
-      <li><strong>3–5 月 · DM0.5 具身推理预训练</strong> 围绕空间定位、任务进度判断和分层规划，设计具身思维链任务与监督信号，并梳理候选数据。</li>
-      <li><strong>6–7 月 · VLA 时序上下文建模</strong> 为 DM05 Memory 探索历史观测的筛选与读取方法。团队的 DM05-MEM 后续<a href="https://github.com/dexmal/opendm#news">登顶 RoboDojo-Sim</a>。</li>
-      <li><strong>8—11 月 · 算法预研</strong> 独立负责 VLA 记忆课题，以独立一作完成 S²Mem，并参与触觉策略与在线强化学习研究。三篇工作均在 CVPR 2027 审稿中。实习期间参与百卡级 GPU 分布式训练，并在 DOS-W1、Mobile ALOHA、RealMan 和 ARX 上开展真机评测。</li>
+      <li><strong>2026.01 – 2026.02 · Dexbotic 开发与 π₀ 采样蒸馏</strong> 在 <a href="https://github.com/dexmal/dexbotic">Dexbotic</a>（3.2k stars）中测试模型集成并补充开源模型支持，探索通过去噪步数蒸馏加快动作生成。</li>
+      <li><strong>2026.03 – 2026.05 · DM05 具身推理预训练</strong> 为 DM05（<a href="https://github.com/dexmal/opendm">OpenDM</a>，2.7k stars）设计具身思维链（ECoT）任务与监督信号，覆盖空间定位、任务进度判断与分层规划，并梳理候选训练数据。</li>
+      <li><strong>2026.06 – 2026.07 · VLA 时序上下文建模</strong> 探索 DM05 Memory 如何筛选和读取历史观测。团队后续的 DM05-MEM 系统于 2026 年 8 月<a href="https://github.com/dexmal/opendm#news">登顶 RoboDojo-Sim</a>。</li>
+      <li><strong>2026.08 – 至今 · 算法预研</strong> 独立负责记忆课题，以独立一作完成 S²Mem，并作为共同作者参与触觉 VLA 与在线强化学习研究。三篇工作均在 CVPR 2027 审稿中，相关方法在 RoboTwin-MeM、RMBench、UniVTAC 和 ManiSkill-Fine 上优于所比较的基线。在 DOS-W1、Mobile ALOHA、RealMan 和 ARX 上开展真机评测，并参与百卡级 GPU 分布式训练。</li>
     </ul>
   </div>
 </article>
@@ -69,13 +69,13 @@
 
 <article class="entry">
   <img class="logo intern-logo" src="assets/jlu-ai.png" alt="吉林大学人工智能学院" loading="lazy">
-  <div><div class="entry-head"><h3><a href="https://www.jlu.edu.cn/">吉林大学</a></h3><span class="date">2025 年 12 月至今</span></div>
-  <p>本科生科研</p><p class="details">人形机器人与视觉实验室。 导师：<a href="https://sai.jlu.edu.cn/info/1094/3451.htm">高一星</a>。复现 OpenVLA 和 π₀.₅，针对叠衣任务进行真机策略微调，并探索失败后的重试能力。</p><p class="details">在 Baxter、睿尔曼和逐际动力 TRON 2 上开展真机实验，并开发 <a href="https://github.com/JiahangBai/AdaChunkWAM">AdaChunkWAM</a>，根据预测的场景变化调整 FastWAM 的动作块长度与重规划间隔。</p></div>
+  <div><div class="entry-head"><h3><a href="https://www.jlu.edu.cn/">吉林大学人形机器人与视觉实验室</a></h3><span class="date">2025 年 12 月至今</span></div>
+  <p>科研实习生</p><p class="details">导师：<a href="https://sai.jlu.edu.cn/info/1094/3451.htm">高一星</a>。复现 OpenVLA 和 π₀.₅，针对叠衣任务进行真机策略微调，并探索失败后的重试能力。</p><p class="details">在 Baxter、睿尔曼和逐际动力 TRON 2 上开展真机实验，并开发 <a href="https://github.com/JiahangBai/AdaChunkWAM">AdaChunkWAM</a>，根据预测的场景变化调整 FastWAM 的动作块长度与重规划间隔。</p></div>
 </article>
 </section>
 
 <section id="open-source">
-<h2>开源 VLA 项目与贡献</h2>
+<h2>参与的开源项目 · 合计 6k+ stars</h2>
 <article class="research"><div class="open-source-heading"><h3>EventVLA</h3><a class="repo-stars" href="https://github.com/Sage-PhysicalAI/EventVLA" aria-label="EventVLA GitHub repository, 86 stars"><span aria-hidden="true">★</span> 86 <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">修复 RoboTwin-MeM 训练中的轨迹连续性问题，使同一轨迹在连续批次中保持固定采样槽位，并通过 6 项单元测试和 100 组随机配置验证</p><p class="open-source-pr"><a href="https://github.com/Sage-PhysicalAI/EventVLA/pull/8">已合并 PR #8</a></p></article>
 <article class="research"><div class="open-source-heading"><h3>DM05 / OpenDM</h3><a class="repo-stars" href="https://github.com/dexmal/opendm" aria-label="DM05 / OpenDM GitHub repository, 2.7k stars"><span aria-hidden="true">★</span> 2.7k <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">在 Dexmal 内部 DM05 记忆分支开展实验与测试，评估带记忆策略的长程操作表现</p></article>
 <article class="research"><div class="open-source-heading"><h3>Dexbotic</h3><a class="repo-stars" href="https://github.com/dexmal/dexbotic" aria-label="Dexbotic GitHub repository, 3.2k stars"><span aria-hidden="true">★</span> 3.2k <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">在 Dexmal 内部 VLA 工具库中测试模型集成，并补充开源模型支持</p></article>
@@ -87,7 +87,7 @@
   <div>
     <h3><a href="https://www.jlu.edu.cn/">吉林大学</a></h3>
     <div class="entry-head"><p>人工智能专业本科</p><p class="date">2024 年至今</p></div>
-    <p class="details"><a href="https://sai.jlu.edu.cn/">人工智能学院</a></p>
+    <p class="details"><a href="https://sai.jlu.edu.cn/">人工智能学院 · 综合 GPA 3.73/4.00</a></p>
     <div class="entry-head"><p>地理信息科学专业本科</p><p class="date">2023–2024 年</p></div>
   </div>
 </article>
@@ -98,14 +98,13 @@
 <h3 id="honors">竞赛与奖项</h3>
 
 <article class="award-feature"><div class="award-year">2026</div><div><a class="award-certificate" href="assets/robocup-2026-public.webp" target="_blank" rel="noopener"><img src="assets/robocup-2026-public.webp" alt="查看 RoboCup 中国赛二等奖证书" loading="lazy"></a><div class="award-label">全国机器人竞赛</div><h3><a href="https://www.caa.org.cn/article/191/6195.html">RoboCup 中国赛 · 类人足球（Large 组）</a></h3><p class="award-result"><a href="assets/robocup-2026-public.webp">全国二等奖</a> <span class="award-divider">/</span> 全国前八</p><p class="lead-role">队长</p><p class="details">设计并开发核心算法，实现机器人站位和回场逻辑，根据真机实验反馈优化移动速度和射门表现。组织队员训练与分工，并负责与赛事方沟通。</p></div></article>
-<article class="award-feature"><div class="award-year">2025</div><div><a class="award-certificate" href="assets/mcm-finalist-2025-public.webp" target="_blank" rel="noopener"><img src="assets/mcm-finalist-2025-public.webp" alt="查看美赛 Finalist 证书" loading="lazy"></a><div class="award-label">美国大学生数学建模竞赛</div><h3>美赛 · Finalist（F 奖）</h3><p class="award-result"><a href="https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/2025_MCM_Problem_C_Results.pdf#page=14">吉林大学 C 题唯一 Finalist（F 奖）</a></p><p class="lead-role">队长</p><p class="details">带队完成 2025 年美赛 C 题的问题拆解和模型定义，设计并实现核心算法。主要负责预测奥运金牌数和估计「名教练效应」两项任务，并使用 LSTM 等方法进行奖牌预测。</p></div></article>
-<ul class="awards"><li><time>2024</time><span>全国大学生数学竞赛三等奖</span></li><li><time>2024</time><span>吉林省虚拟现实竞赛二等奖；超图杯高校 GIS 大赛应用开发赛道优秀奖</span></li></ul>
+<article class="award-feature"><div class="award-year">2025</div><div><a class="award-certificate" href="assets/mcm-finalist-2025-public.webp" target="_blank" rel="noopener"><img src="assets/mcm-finalist-2025-public.webp" alt="查看美赛 Finalist 证书" loading="lazy"></a><div class="award-label">美国大学生数学建模竞赛</div><h3>美赛 · Finalist（F 奖）</h3><p class="award-result"><a href="https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/2025_MCM_Problem_C_Results.pdf#page=14">吉林大学 C 题唯一 Finalist（F 奖）· MCM 全球前 2%</a></p><p class="lead-role">队长</p><p class="details">带队完成 2025 年美赛 C 题的问题拆解和模型定义，设计并实现核心算法。主要负责预测奥运金牌数和估计「名教练效应」两项任务，并使用 LSTM 等方法进行奖牌预测。</p></div></article>
 <p class="details">报道 · <a href="https://mp.weixin.qq.com/s/TONbN0jL97cidkeUOd3OWg">学生竞赛报道</a></p>
-<div class="leadership"><h3>学生活动</h3><p>在吉林大学担任过班长和辅导员助理。</p><p class="details">报道 · <a href="https://mp.weixin.qq.com/s/-CR4iiOFx83Kbp5x8P1b0Q">辅导员助理专题</a></p><p class="details">优秀学生干部 · 优秀共青团员 · 二等奖学金 · 先进个人 · 优秀志愿者</p></div>
+<div class="leadership"><h3>校园经历</h3><p><strong>学生工作</strong> · 曾任班长、辅导员助理、校园文化部部长及吉林大学联想 IDEA 精英汇宣传部部长。</p><p class="details">报道 · <a href="https://mp.weixin.qq.com/s/-CR4iiOFx83Kbp5x8P1b0Q">辅导员助理专题</a></p><p><strong>校园荣誉</strong> · 入选星火燎原学生计划，多次获吉林大学学业奖学金，曾获校优秀学生干部、院优秀学生、优秀共青团员和优秀志愿者等荣誉。</p><h4>其他奖项</h4><ul class="awards"><li><time>2024</time><span>全国大学生数学竞赛三等奖</span></li><li><time>2024</time><span>吉林省虚拟现实竞赛二等奖；超图杯高校 GIS 大赛应用开发赛道优秀奖</span></li></ul></div>
 <div class="leadership hobbies" id="hobbies"><h3>爱好</h3><p>我喜欢打篮球，也参加过吉林大学的院系篮球赛。凯里·欧文（Kyrie Irving）是我最喜欢的球员。</p><p class="details">报道 · <a href="https://mp.weixin.qq.com/s/jBBe-aK7J_uYt_GGxvR-3g">院系篮球赛报道</a></p><p>我也喜欢唱歌，平时爱听 R&amp;B 和嘻哈音乐。</p></div>
 </section>
 <footer class="site-footer">
-  <span>© 2026 白佳航 · 更新于 2026 年 11 月</span>
+  <span>© 2026 白佳航 · 更新于 2026 年 12 月</span>
   <div class="site-like" data-liked-label="谢谢你" data-error-label="点赞没存上，再试一下？" hidden>
     <button type="button" class="like-button" aria-disabled="false">
       <span class="like-heart" aria-hidden="true">♡</span>
