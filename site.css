@@ -175,3 +175,27 @@ section{border:0;border-top:1px solid var(--line);border-radius:0;background:tra
 [data-theme="dark"] .logo { background: #f3f6f3; border-radius: 8px; padding: 4px }
 [data-theme="dark"] .portrait { border-color: var(--line) }
 [data-theme="dark"] .site-like[data-liked="true"] .like-heart { color: #f698b2 }
+
+.open-source-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.open-source-heading h3 { margin: 0 }
+.repo-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #eff5ef;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.repo-stars:hover { border-color: var(--blue) }
+.repo-platform { font-weight: 500 }
+[data-theme="dark"] .repo-stars { background: var(--raised) }
+#open-source .open-source-pr { font-size: 13px }
