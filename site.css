@@ -199,3 +199,6 @@ section{border:0;border-top:1px solid var(--line);border-radius:0;background:tra
 .repo-platform { font-weight: 500 }
 [data-theme="dark"] .repo-stars { background: var(--raised) }
 #open-source .open-source-pr { font-size: 13px }
+
+.paper-resources { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin: .4rem 0; font-size: .9em; }
+.paper-resources span { color: var(--muted); }
