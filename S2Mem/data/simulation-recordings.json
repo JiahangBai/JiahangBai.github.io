@@ -1,0 +1,189 @@
+[
+  {
+    "id": "robotwin-rearrange_blocks_hard",
+    "suite": "robotwin",
+    "task": "Rearrange Blocks Hard",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-rearrange_blocks_hard.mp4",
+    "poster": "media/v5/robotwin-rearrange_blocks_hard.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "robotwin-put_back_block_hard",
+    "suite": "robotwin",
+    "task": "Put Back Block Hard",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-put_back_block_hard.mp4",
+    "poster": "media/v5/robotwin-put_back_block_hard.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "robotwin-pick_objects_in_order",
+    "suite": "robotwin",
+    "task": "Pick Objects in Order",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-pick_objects_in_order.mp4",
+    "poster": "media/v5/robotwin-pick_objects_in_order.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "robotwin-pick_the_unhidden_block",
+    "suite": "robotwin",
+    "task": "Pick the Unhidden Block",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-pick_the_unhidden_block.mp4",
+    "poster": "media/v5/robotwin-pick_the_unhidden_block.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "robotwin-cover_blocks_hard",
+    "suite": "robotwin",
+    "task": "Cover Blocks Hard",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-cover_blocks_hard.mp4",
+    "poster": "media/v5/robotwin-cover_blocks_hard.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "robotwin-find_seal_and_seal_stamp",
+    "suite": "robotwin",
+    "task": "Find Seal and Seal Stamp",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-find_seal_and_seal_stamp.mp4",
+    "poster": "media/v5/robotwin-find_seal_and_seal_stamp.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "robotwin-reproduce_route",
+    "suite": "robotwin",
+    "task": "Reproduce Route",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-reproduce_route.mp4",
+    "poster": "media/v5/robotwin-reproduce_route.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "robotwin-press_button_keyframe",
+    "suite": "robotwin",
+    "task": "Press Button Keyframe",
+    "platform": "RoboTwin-MeM",
+    "label": "Episode 0",
+    "video": "media/v5/robotwin-press_button_keyframe.mp4",
+    "poster": "media/v5/robotwin-press_button_keyframe.jpg",
+    "source_type": "benchmark_dataset_episode",
+    "source_label": "Task recording"
+  },
+  {
+    "id": "rmbench-observe_and_pickup",
+    "suite": "rmbench",
+    "task": "Observe & Pick Up",
+    "platform": "RMBench",
+    "label": "Seed 100007",
+    "video": "media/v5/rmbench-observe_and_pickup.mp4",
+    "poster": "media/v5/rmbench-observe_and_pickup.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-rearrange_blocks",
+    "suite": "rmbench",
+    "task": "Rearrange Blocks",
+    "platform": "RMBench",
+    "label": "Seed 100000",
+    "video": "media/v5/rmbench-rearrange_blocks.mp4",
+    "poster": "media/v5/rmbench-rearrange_blocks.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-put_back_block",
+    "suite": "rmbench",
+    "task": "Put Back Block",
+    "platform": "RMBench",
+    "label": "Seed 100000",
+    "video": "media/v5/rmbench-put_back_block.mp4",
+    "poster": "media/v5/rmbench-put_back_block.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-swap_blocks",
+    "suite": "rmbench",
+    "task": "Swap Blocks",
+    "platform": "RMBench",
+    "label": "Seed 100001",
+    "video": "media/v5/rmbench-swap_blocks.mp4",
+    "poster": "media/v5/rmbench-swap_blocks.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-swap_T",
+    "suite": "rmbench",
+    "task": "Swap T",
+    "platform": "RMBench",
+    "label": "Seed 100000",
+    "video": "media/v5/rmbench-swap_T.mp4",
+    "poster": "media/v5/rmbench-swap_T.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-battery_try",
+    "suite": "rmbench",
+    "task": "Battery Try",
+    "platform": "RMBench",
+    "label": "Seed 100009",
+    "video": "media/v5/rmbench-battery_try.mp4",
+    "poster": "media/v5/rmbench-battery_try.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-blocks_ranking_try",
+    "suite": "rmbench",
+    "task": "Blocks Ranking Try",
+    "platform": "RMBench",
+    "label": "Seed 100000",
+    "video": "media/v5/rmbench-blocks_ranking_try.mp4",
+    "poster": "media/v5/rmbench-blocks_ranking_try.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-cover_blocks",
+    "suite": "rmbench",
+    "task": "Cover Blocks",
+    "platform": "RMBench",
+    "label": "Seed 100000",
+    "video": "media/v5/rmbench-cover_blocks.mp4",
+    "poster": "media/v5/rmbench-cover_blocks.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  },
+  {
+    "id": "rmbench-press_button",
+    "suite": "rmbench",
+    "task": "Press Button",
+    "platform": "RMBench",
+    "label": "Seed 100000",
+    "video": "media/v5/rmbench-press_button.mp4",
+    "poster": "media/v5/rmbench-press_button.jpg",
+    "source_type": "policy_evaluation",
+    "source_label": "Policy evaluation recording"
+  }
+]

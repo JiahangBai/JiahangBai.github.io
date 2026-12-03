@@ -1,0 +1,474 @@
+{
+  "robotwin": {
+    "name": "RoboTwin-MeM",
+    "tone": "#397867",
+    "tint": "#eef6f2",
+    "ours": 96.3,
+    "baseline": 75.2,
+    "gain": 21.1,
+    "tasks": [
+      "Rearrange blocks hard",
+      "Put back block hard",
+      "Pick objects in order",
+      "Pick the unhidden block",
+      "Cover blocks hard",
+      "Find seal and stamp",
+      "Reproduce route",
+      "Press button"
+    ],
+    "rows": [
+      {
+        "name": "S²Mem",
+        "protocol": "Full model",
+        "mean": 96.3,
+        "tasks": [
+          100,
+          100,
+          100,
+          100,
+          90,
+          80,
+          100,
+          100
+        ],
+        "ours": true
+      },
+      {
+        "name": "EventVLA",
+        "protocol": "VA + KEM · published",
+        "mean": 75.2,
+        "tasks": [
+          62,
+          93,
+          90,
+          54,
+          94,
+          63,
+          98,
+          48
+        ],
+        "ours": false
+      },
+      {
+        "name": "EventVLA",
+        "protocol": "Reproduced · shared setup",
+        "mean": 71.3,
+        "tasks": [
+          64,
+          96,
+          54,
+          46,
+          98,
+          68,
+          82,
+          62
+        ],
+        "ours": false
+      },
+      {
+        "name": "S²Mem · Recent Only",
+        "protocol": "Shared setup",
+        "mean": 30.5,
+        "tasks": [
+          90,
+          28,
+          16,
+          26,
+          2,
+          62,
+          2,
+          18
+        ],
+        "ours": false
+      },
+      {
+        "name": "MemoryVLA",
+        "protocol": "QwenOFT · published",
+        "mean": 10.8,
+        "tasks": [
+          39,
+          0,
+          1,
+          9,
+          1,
+          11,
+          0,
+          25
+        ],
+        "ours": false
+      },
+      {
+        "name": "MemER",
+        "protocol": "Published",
+        "mean": 10.5,
+        "tasks": [
+          32,
+          4,
+          12,
+          2,
+          0,
+          26,
+          3,
+          5
+        ],
+        "ours": false
+      },
+      {
+        "name": "π₀.₅",
+        "protocol": "Published",
+        "mean": 7.8,
+        "tasks": [
+          20,
+          19,
+          1,
+          14,
+          0,
+          8,
+          0,
+          0
+        ],
+        "ours": false
+      },
+      {
+        "name": "MemoryVLA",
+        "protocol": "OpenVLA · published",
+        "mean": 4.9,
+        "tasks": [
+          12,
+          0,
+          0,
+          1,
+          0,
+          10,
+          2,
+          14
+        ],
+        "ours": false
+      },
+      {
+        "name": "QwenOFT",
+        "protocol": "Published",
+        "mean": 3.8,
+        "tasks": [
+          3,
+          26,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "ours": false
+      },
+      {
+        "name": "Mem-0",
+        "protocol": "Published",
+        "mean": 0,
+        "tasks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ours": false
+      }
+    ],
+    "note": "Published and reproduced baselines are distinguished as in main-paper Table 1. The reported mean is the unweighted task average; displayed means follow the manuscript rounding."
+  },
+  "rmbench": {
+    "name": "RMBench",
+    "tone": "#7956a2",
+    "tint": "#f4eef9",
+    "ours": 85.3,
+    "baseline": 67.8,
+    "gain": 17.5,
+    "tasks": [
+      "Observe & pick up",
+      "Rearrange blocks",
+      "Put back block",
+      "Swap blocks",
+      "Swap T",
+      "Battery try",
+      "Blocks ranking try",
+      "Cover blocks",
+      "Press button"
+    ],
+    "rows": [
+      {
+        "name": "S²Mem",
+        "protocol": "Full model",
+        "mean": 85.3,
+        "tasks": [
+          16,
+          100,
+          100,
+          100,
+          84,
+          80,
+          98,
+          100,
+          90
+        ],
+        "ours": true
+      },
+      {
+        "name": "LingBot-VA",
+        "protocol": "Published",
+        "mean": 78.2,
+        "tasks": [
+          13,
+          100,
+          100,
+          99,
+          88,
+          41,
+          100,
+          79,
+          84
+        ],
+        "ours": false
+      },
+      {
+        "name": "EventVLA",
+        "protocol": "VA only · published",
+        "mean": 67.8,
+        "tasks": [
+          21,
+          96,
+          95,
+          96,
+          87,
+          35,
+          81,
+          97,
+          3
+        ],
+        "ours": false
+      },
+      {
+        "name": "Mem4Act",
+        "protocol": "Published",
+        "mean": 61,
+        "tasks": [
+          22,
+          99,
+          100,
+          100,
+          63,
+          29,
+          26,
+          100,
+          10
+        ],
+        "ours": false
+      },
+      {
+        "name": "Mem-0",
+        "protocol": "Published",
+        "mean": 42,
+        "tasks": [
+          4,
+          89,
+          90,
+          67,
+          14,
+          28,
+          18,
+          68,
+          0
+        ],
+        "ours": false
+      },
+      {
+        "name": "MemoryVLA",
+        "protocol": "QwenOFT · published",
+        "mean": 41.7,
+        "tasks": [
+          2,
+          53,
+          81,
+          76,
+          9,
+          33,
+          53,
+          69,
+          0
+        ],
+        "ours": false
+      },
+      {
+        "name": "S²Mem · Recent Only",
+        "protocol": "Shared setup",
+        "mean": 39.4,
+        "tasks": [
+          5,
+          24,
+          27,
+          92,
+          29,
+          58,
+          100,
+          17,
+          3
+        ],
+        "ours": false
+      },
+      {
+        "name": "HarnessVLA (Codex)",
+        "protocol": "Published",
+        "mean": 26.8,
+        "tasks": [
+          10,
+          32,
+          62,
+          18,
+          5,
+          24,
+          20,
+          26,
+          44
+        ],
+        "ours": false
+      },
+      {
+        "name": "LiLa-WAM",
+        "protocol": "Published",
+        "mean": 14,
+        "tasks": [
+          10,
+          20,
+          14,
+          10,
+          18,
+          24,
+          30,
+          0,
+          0
+        ],
+        "ours": false
+      },
+      {
+        "name": "π₀.₅",
+        "protocol": "Published",
+        "mean": 10.4,
+        "tasks": [
+          9,
+          13,
+          11,
+          24,
+          15,
+          16,
+          6,
+          0,
+          0
+        ],
+        "ours": false
+      },
+      {
+        "name": "MemER",
+        "protocol": "Published",
+        "mean": 8.7,
+        "tasks": [
+          7,
+          17,
+          0,
+          14,
+          7,
+          27,
+          0,
+          6,
+          0
+        ],
+        "ours": false
+      },
+      {
+        "name": "QwenOFT",
+        "protocol": "Published",
+        "mean": 5.6,
+        "tasks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          37,
+          0,
+          0
+        ],
+        "ours": false
+      }
+    ],
+    "note": "The highlighted EventVLA comparison uses VA only (67.8%). Its VA+KEM variant reports 66.7% overall without per-task scores. Main-paper Table 2 reports 85.3% across nine S²Mem tasks."
+  },
+  "real": {
+    "name": "Real world",
+    "tone": "#2c6695",
+    "tint": "#edf4fa",
+    "ours": 80.9,
+    "baseline": 39.5,
+    "gain": 41.4,
+    "tasks": [
+      "Press button X times",
+      "Reveal blocks by color",
+      "Find hidden target",
+      "Press button hard",
+      "Rearrange blocks",
+      "Press button · OOD",
+      "Reveal blocks · OOD"
+    ],
+    "rows": [
+      {
+        "name": "S²Mem",
+        "protocol": "Full model",
+        "mean": 80.9,
+        "tasks": [
+          93.3,
+          66.7,
+          63.3,
+          93.3,
+          90,
+          100,
+          60
+        ],
+        "ours": true
+      },
+      {
+        "name": "EventVLA",
+        "protocol": "Shared real-world evaluation",
+        "mean": 39.5,
+        "tasks": [
+          33.3,
+          50,
+          50,
+          33.3,
+          50,
+          30,
+          30
+        ],
+        "ours": false
+      },
+      {
+        "name": "π₀.₅",
+        "protocol": "Shared real-world evaluation",
+        "mean": 8.6,
+        "tasks": [
+          0,
+          13.3,
+          13.3,
+          0,
+          13.3,
+          0,
+          20
+        ],
+        "ours": false
+      }
+    ],
+    "note": "Main-paper Table 3: seven settings, 30 trials per setting, equally weighted. Selected demonstrations and qualitative recordings in the gallery are separate from these evaluation counts."
+  }
+}

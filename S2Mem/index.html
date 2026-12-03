@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#f8fafc">
+    <script>try{if(localStorage.getItem("s2mem-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+    <meta
+      name="description"
+      content="S²Mem turns sparse historical cues into decision-relevant memory for vision-language-action models."
+    >
+    <link rel="canonical" href="https://jiahangbai.github.io/S2Mem/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="S²Mem">
+    <meta property="og:title" content="S²Mem: From Sparse Cues to Decision-Relevant Memory">
+    <meta
+      property="og:description"
+      content="Historical evidence that robots can retain, interpret, and use. Explore S²Mem, benchmark results, and real-world demonstrations."
+    >
+    <meta property="og:url" content="https://jiahangbai.github.io/S2Mem/">
+    <meta property="og:image" content="https://jiahangbai.github.io/S2Mem/assets/share-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="S²Mem — From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="S²Mem: From Sparse Cues to Decision-Relevant Memory">
+    <meta name="twitter:description" content="Historical evidence that robots can retain, interpret, and use.">
+    <meta name="twitter:image" content="https://jiahangbai.github.io/S2Mem/assets/share-card.png">
+    <title>S²Mem · From Sparse Cues to Decision-Relevant Memory</title>
+    <link rel="icon" href="assets/s2mem-logo.webp">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="preload" as="image" href="assets/film-preview.webp?v=review-final-1">
+    <link rel="stylesheet" href="styles/publication.css">
+    <link rel="stylesheet" href="styles/sections.css">
+    <link rel="stylesheet" href="styles/media.css">
+  </head>
+  <body>
+    <div id="top" aria-hidden="true"></div>
+    <a class="skip" href="#rollouts">Skip to recordings</a>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="workspace-detail" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -.10 0 -.10 1.40 -.10 0 -.10 0" preserveAlpha="true" edgeMode="duplicate"/></filter></defs></svg>
+    <nav class="nav" aria-label="Project navigation">
+      <a href="#top" class="brand" aria-label="S²Mem home"><img src="assets/s2mem-logo.webp" alt="S²Mem" width="1224" height="468"></a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#analysis">Analysis</a>
+        <span
+          class="nav-pending"
+          role="link"
+          aria-disabled="true"
+          aria-label="Citation, available after the arXiv release"
+          title="Available after the arXiv release"
+        >Citation</span>
+      </div>
+      <a class="nav-film" href="#project-film">Watch the film <svg viewbox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"></path></svg></a>
+      <button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35a9 9 0 0 1-10.25-10.25 9 9 0 1 0 10.25 10.25Z"/></svg><span>Dark</span></button>
+      <div class="scroll-line"></div>
+    </nav>
+    <main>
+      <header id="paper" class="project-title">
+        <div class="memory-backdrop" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/memory-wall-mobile.webp">
+            <img src="assets/memory-wall.webp" width="1680" height="386" decoding="async" alt="">
+          </picture>
+          <video
+            muted
+            playsinline
+            preload="none"
+            disablepictureinpicture
+            disableremoteplayback
+            tabindex="-1"
+            data-baked-speed="true"
+            data-src="media/v6/memory-wall.mp4"
+          ></video>
+        </div>
+        <div class="project-heading section-wrap">
+          <img class="project-mark" src="assets/s2mem-logo.webp" alt="S²Mem" width="1224" height="468">
+          <h1>From Sparse Cues to <span>Decision-Relevant Memory</span><br><small>in Vision-Language-Action Models</small></h1>
+          <div class="paper-credits">
+            <ul class="paper-byline" role="list" aria-label="Authors">
+              <li><a href="https://jiahangbai.github.io/">Jiahang Bai</a><sup>1,2,*</sup></li>
+              <li>Leyang Wang<sup>2,3,*</sup></li>
+              <li><a href="https://github.com/theSleepyPig">Zixuan Huang</a><sup>2,4,*</sup></li>
+              <li><a href="https://gwxuan.github.io/">Wenxuan Guo</a><sup>2,5,*</sup></li>
+              <li>Xutao Sun<sup>1</sup></li>
+              <li>Kaixi Ying<sup>1</sup></li>
+              <li>Xiaowen Qin<sup>1</sup></li>
+              <li>Ze Chen<sup>2</sup></li>
+              <li>Erjin Zhou<sup>2</sup></li>
+              <li>Yixing Gao<sup>1,†</sup></li>
+            </ul>
+            <div class="paper-institutions">
+              <div><span><sup>1</sup> School of Artificial Intelligence, Jilin University</span> <span><sup>2</sup> Dexmal</span> <span><sup>3</sup> University of Science and Technology of China</span></div>
+              <div><span><sup>4</sup> City University of Hong Kong</span> <span><sup>5</sup> Tsinghua University</span></div>
+            </div>
+            <p class="credit-notes"><span><sup>*</sup> Work done during internships at Dexmal.</span> <span><sup>†</sup> Corresponding author.</span></p>
+          </div>
+          <ul class="paper-resources" aria-label="Project resources">
+            <li><a href="assets/S2Mem.pdf?v=figure2-text-20261203" aria-label="Paper (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg>Paper</a></li>
+            <li><button type="button" disabled aria-label="arXiv link pending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>arXiv</button></li>
+            <li><button type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="code-status">Code <small>Coming soon</small></span></button></li>
+            <li><a class="resource-source" href="assets/S2Mem_LaTeX.zip?v=figure2-text-20261203" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 16v4h16v-4"/></svg>LaTeX Source</a></li>
+          </ul>
+        </div>
+      </header>
+      <div class="hero-main section-wrap">
+        <section id="project-film" class="project-film section-wrap inline-film">
+          <div class="hero-cinema">
+            <div class="cinema-top">
+              <span class="cinema-label">Project film · English captions</span>
+              <select id="film-quality" class="soundless-toggle" aria-label="Film quality">
+                <option value="auto" selected>Auto</option>
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+              </select>
+              <span
+                id="film-quality-status"
+                role="status"
+                aria-live="polite"
+                style="position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap"
+              ></span>
+              <button type="button" id="film-fullscreen" class="soundless-toggle">Full screen ↗</button>
+              <button class="soundless-toggle" id="hero-toggle" aria-label="Pause project film">Pause film</button>
+            </div>
+            <div class="hero-video-wrap">
+              <video
+                id="hero-preview"
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster="assets/film-preview.webp?v=review-final-1"
+                aria-label="S²Mem project film"
+              ><track kind="captions" src="media/v6/project-film-paced-en.vtt" srclang="en" label="English"></video>
+            </div>
+            <p id="film-status" class="film-status" role="status" hidden><span id="film-status-message"></span><button type="button" id="film-retry">Retry</button><a href="media/v6/project-film-fast.mp4?v=method-focus-20261203">Open video</a></p>
+            <div class="film-share-row">
+              <span id="film-position">0:00 · Opening</span>
+              <button type="button" id="film-copy-link" aria-label="Copy link to current film time">Share time ↗</button>
+              <span id="film-link-status" role="status" aria-live="polite"></span>
+            </div>
+            <nav class="inline-chapters" aria-label="Film chapters">
+              <button type="button" data-inline-time="0"><span>0:00</span>Opening</button>
+              <button type="button" data-inline-time="12.167"><span>0:12</span>Motivation</button>
+              <button type="button" data-inline-time="22.867"><span>0:22</span>Method</button>
+              <button type="button" data-inline-time="39.567"><span>0:39</span>Architecture</button>
+              <button type="button" data-inline-time="44.067"><span>0:44</span>Results</button>
+              <button type="button" data-inline-time="56.667"><span>0:56</span>Real robots</button>
+              <button type="button" data-inline-time="77.800"><span>1:17</span>OOD button</button>
+              <button type="button" data-inline-time="86.800"><span>1:26</span>Smaller cups</button>
+              <button type="button" data-inline-time="95.500"><span>1:35</span>Larger cups</button>
+              <button type="button" data-inline-time="103.700"><span>1:43</span>Retry</button>
+              <button type="button" data-inline-time="113.600"><span>1:53</span>Video wall</button>
+              <button type="button" data-inline-time="122.533"><span>2:02</span>Ablations</button>
+              <button type="button" data-inline-time="141.667"><span>2:21</span>Closing</button>
+            </nav>
+          </div>
+        </section>
+        <div class="hero-evidence" aria-label="Headline benchmark results">
+          <p class="eyebrow">MEAN TASK SUCCESS · THREE BENCHMARKS</p>
+          <a class="impact-row cyan" href="#results" data-benchmark-jump="robotwin"><div class="impact-top"><span>RoboTwin-MeM</span><b>+21.1<small> pp</small></b></div><div class="impact-bottom"><strong>96.3<small>%</small></strong><div><span>EventVLA 75.2%</span><div class="impact-track"><i style="width:75.2%"></i><b style="width:96.3%"></b></div><span class="impact-explore">Explore the comparison</span></div></div></a>
+          <a class="impact-row violet" href="#results" data-benchmark-jump="rmbench"><div class="impact-top"><span>RMBench</span><b>+17.5<small> pp</small></b></div><div class="impact-bottom"><strong>85.3<small>%</small></strong><div><span>EventVLA 67.8%</span><div class="impact-track"><i style="width:67.8%"></i><b style="width:85.3%"></b></div><span class="impact-explore">Explore the comparison</span></div></div></a>
+          <a class="impact-row rose" href="#results" data-benchmark-jump="real"><div class="impact-top"><span>Real world</span><b>+41.4<small> pp</small></b></div><div class="impact-bottom"><strong>80.9<small>%</small></strong><div><span>EventVLA 39.5%</span><div class="impact-track"><i style="width:39.5%"></i><b style="width:80.9%"></b></div><span class="impact-explore">Explore the comparison</span></div></div></a>
+        </div>
+      </div>
+      <section id="abstract" class="abstract-section section-wrap" aria-labelledby="abstract-title">
+        <div class="paper-reading">
+          <h2 id="abstract-title">Abstract</h2>
+          <p>
+            Memory-augmented Vision-Language-Action (VLA) models hold strong promise for long-horizon robotic
+            manipulation, yet their effectiveness remains limited by dual sparsity: (1) <em>decisive visual cues
+            are fleeting during execution</em>, and (2) <em>most demonstrated actions are predictable from the
+            current view alone</em>, causing standard action fine-tuning to erode historical readout and action
+            reliance. To tackle this dual-sparsity challenge, we propose S²Mem, a memory framework that enables VLA
+            policies to retain, interpret, and actively act upon past visual evidence. Specifically, S²Mem
+            addresses this challenge through three key designs: (1) <strong>Multi-Scale Event Memory</strong>,
+            which combines a recent visual window, discrete cosine transform (DCT)-encoded proprioceptive history,
+            and a dynamic keyframe bank to retain critical frames at eviction using visual cues and retrospective
+            motion; (2) <strong>Representation-Preserving Adaptation</strong>, which constrains Vision-Language
+            Model (VLM) updates via Low-Rank Adaptation (LoRA) while fully adapting the action expert to preserve
+            historical readout without auxiliary visual question answering (VQA) or subtask text supervision; and
+            (3) <strong>Masked Past-Event Reconstruction</strong>, which trains memory queries to recover frozen
+            DINOv2 features of masked historical events to compensate for sparse action supervision. Among the
+            compared methods, S²Mem achieves state-of-the-art performance, with success rates of <strong>96.3%</strong>
+            on RoboTwin-MeM, where it outperforms EventVLA by 21.1 percentage points (pp), as well as <strong>85.3%</strong>
+            on RMBench (+17.5 pp) and <strong>80.9%</strong> across seven real-world settings on two bimanual
+            platforms (+41.4 pp). Furthermore, counterfactual visual-history interventions yield 92.0%
+            target-switch accuracy, confirming closed-loop reliance on past visual evidence.
+          </p>
+        </div>
+        <div id="story" class="motivation-frame" role="group" aria-labelledby="memory-title">
+          <header class="motivation-intro">
+            <h3 id="memory-title">Why a robot needs memory</h3>
+            <p>Once the covers close, every reveal order leaves the same view. To pick the objects in order, the robot must remember what appeared under each cover.</p>
+          </header>
+          <figure class="first-picks">
+            <a href="assets/figure1a-20261203.png" aria-label="Open full-size Figure 1(a)"><img src="assets/figure1a-preview.webp" decoding="async" width="2400" height="555" loading="lazy" alt="With all covers closed, the current view cannot reveal which object appeared first. Memory of cards, car, then mouse guides the first pick."></a>
+            <figcaption>Figure 1(a). The cards appeared before the car and the mouse, so the robot picks the cards first.</figcaption>
+          </figure>
+          <div class="sparsity-pair" id="dual-sparsity" role="group" aria-labelledby="sparsity-title">
+            <h3 id="sparsity-title">Two kinds of sparsity</h3>
+            <div class="dual-grid">
+              <article class="dual-card evidence-sparse">
+                <h4>Sparse visual evidence</h4>
+                <p>The object is visible for only a few frames. A short history window can lose the reveal before the robot has to choose.</p>
+                <figure class="sparsity-visual" id="evidence-frames">
+                  <div class="cue-filmstrip"><img loading="lazy" decoding="async" src="assets/evidence-cur.png" alt="Covered scene" width="281" height="192"><img loading="lazy" decoding="async" src="assets/evidence-cur.png" alt="Covered scene" width="281" height="192"><img loading="lazy" decoding="async" class="decisive" src="assets/evidence-f2.png" alt="Brief reveal" width="237" height="129"><img loading="lazy" decoding="async" src="assets/evidence-cur.png" alt="Covered again" width="281" height="192"></div>
+                  <figcaption class="observation-range"><span>Earlier observations</span><span>Decision time</span></figcaption>
+                </figure>
+              </article>
+              <article class="dual-card supervision-sparse">
+                <h4>Sparse historical supervision</h4>
+                <p>Closing a cover can be learned from the current view. Only a few decisions in a demonstration, such as which object to pick first, require the earlier reveal.</p>
+                <figure class="sparsity-visual" id="action-sequence">
+                  <div
+                    class="supervision-tokens"
+                    role="img"
+                    aria-label="A schematic action sequence with two history-dependent decisions highlighted"
+                  ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="history-required"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="history-required"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <figcaption class="action-key"><span>Routine actions</span><span>History-dependent decisions</span></figcaption>
+                </figure>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="method" class="method-section section-wrap" aria-labelledby="method-title">
+        <header class="paper-reading">
+          <h2 id="method-title">Method</h2>
+          <p>
+            When a frame leaves the recent window, S²Mem uses the image and the robot’s motion history to decide
+            whether to save a nearby event in the keyframe bank. During training, low-rank updates preserve the
+            vision-language model’s ability to read earlier observations, and memory queries learn to reconstruct
+            masked event features. At deployment, the action expert reads the resulting context to predict the next
+            sequence of robot actions.
+          </p>
+        </header>
+        <div class="method-mode" role="group" aria-label="Architecture view">
+          <button data-method-mode="overview" aria-pressed="true">Overview</button>
+          <button data-method-mode="details" aria-pressed="false">Details</button>
+        </div>
+        <div id="method-details" hidden>
+          <div class="mechanism-tabs" role="tablist" aria-label="Method mechanism">
+            <button role="tab" data-mechanism="0" aria-selected="true"><span>MEM</span>Accessibility</button>
+            <button role="tab" data-mechanism="1" aria-selected="false"><span>RPA</span>Decodability</button>
+            <button role="tab" data-mechanism="2" aria-selected="false"><span>MPE</span>Reliance</button>
+          </div>
+          <div class="mechanism-scene" id="mechanism-scene">
+            <div class="mechanism-copy">
+              <p class="eyebrow" id="mechanism-tag"></p>
+              <h3 id="mechanism-title"></h3>
+              <p id="mechanism-description"></p>
+              <div class="mechanism-facts" id="mechanism-facts"></div>
+              <a class="mechanism-evidence-link" id="mechanism-evidence-link" href="#memory-tests">Inspect the write-timing experiment</a>
+            </div>
+            <div class="mechanism-animation" id="mechanism-animation"></div>
+          </div>
+          <div class="mechanism-controls">
+            <button id="mechanism-prev" aria-label="Previous explanation step">Previous</button>
+            <button id="mechanism-play" aria-pressed="true">Pause walkthrough</button>
+            <button id="mechanism-next" aria-label="Next explanation step">Next</button>
+            <span id="mechanism-step">1 / 4</span>
+            <div class="mechanism-progress"><i id="mechanism-progress"></i></div>
+          </div>
+        </div>
+        <div class="architecture-card" id="method-overview">
+          <div>
+            <h3>From observation to action</h3>
+            <button class="text-button" id="expand-architecture">Expand architecture <span>＋</span></button>
+          </div>
+          <img
+            loading="lazy"
+            src="assets/method_architecture.webp"
+            alt="S²Mem architecture with event memory, representation-preserving adaptation, and masked past-event reconstruction"
+            width="1900"
+            height="1110"
+          >
+        </div>
+        <details class="motivation-overview" open>
+          <summary>View the memory requirements diagram</summary>
+          <figure class="motivation-figure">
+            <img
+              loading="lazy"
+              src="assets/fig1-memory-full.webp"
+              width="1932"
+              height="604"
+              alt="Evidence retention, representation preservation, and masked past-event supervision in the paper overview"
+            >
+            <figcaption>A historical cue must remain accessible, be readable by the policy, and influence its next action.</figcaption>
+            <button
+              type="button"
+              class="figure-open text-button"
+              data-open-figure=".motivation-figure img"
+              data-figure-title="Three memory requirements"
+            >Expand diagram</button>
+          </figure>
+        </details>
+        <div class="bottleneck-chain" id="requirements">
+          <article>
+            <span class="chain-dot teal-dot"></span>
+            <h3>Accessibility</h3>
+            <p>Is the evidence still available?</p>
+            <a href="#method" class="chain-solution" data-method-jump="0">MEM · retain the evidence</a>
+          </article>
+          <span class="chain-line"></span>
+          <article>
+            <span class="chain-dot purple-dot"></span>
+            <h3>Decodability</h3>
+            <p>Can the model read what it retained?</p>
+            <a href="#method" class="chain-solution" data-method-jump="1">RPA · preserve the reader</a>
+          </article>
+          <span class="chain-line"></span>
+          <article>
+            <span class="chain-dot orange-dot"></span>
+            <h3>Behavioral reliance</h3>
+            <p>Does the evidence change the action?</p>
+            <a href="#method" class="chain-solution" data-method-jump="2">MPE · supervise the past</a>
+          </article>
+        </div>
+      </section>
+      <section id="results" class="results-section" aria-labelledby="experiments">
+        <div class="section-wrap">
+          <header class="section-head experiments-heading">
+            <h2 id="experiments">Experiments</h2>
+            <p>Mean task success on RoboTwin-MeM, RMBench, and two real-world robot platforms.</p>
+          </header>
+          <div class="experiment-overview">
+            <section class="experiment-platform" aria-labelledby="platform-title">
+              <h3 id="platform-title">Real-world setup</h3>
+              <figure class="platform-figure">
+                <button
+                  type="button"
+                  data-open-figure=".platform-image"
+                  data-figure-title="Real-world platforms"
+                  aria-label="Enlarge the DOS W1 and Mobile ALOHA diagram"
+                >
+          <img class="platform-image" src="assets/platforms.webp" loading="lazy" alt="DOS W1 on the left and Mobile ALOHA on the right, with their cameras and arms labeled." width="1280" height="720">
+          <span class="platform-zoom" aria-hidden="true">⤢</span>
+        </button>
+                <figcaption><strong>DOS W1 and Mobile ALOHA</strong>Both platforms observe each task through a front camera and a camera on each wrist.</figcaption>
+              </figure>
+              <dl class="platform-facts">
+                <div>
+                  <dt>Cameras</dt>
+                  <dd>3 × RealSense D435i</dd>
+                </div>
+                <div>
+                  <dt>RGB resolution</dt>
+                  <dd>640 × 480</dd>
+                </div>
+                <div>
+                  <dt>Each arm</dt>
+                  <dd>6 joints + gripper</dd>
+                </div>
+                <div>
+                  <dt>State and action</dt>
+                  <dd>14 dimensions each</dd>
+                </div>
+              </dl>
+            </section>
+            <section class="experiment-benchmarks" aria-labelledby="benchmark-title">
+              <h3 id="benchmark-title">Benchmark results</h3>
+              <div class="leaderboard-tabs" role="tablist" aria-label="Benchmark leaderboard">
+                <button role="tab" data-leaderboard="robotwin" aria-selected="true">RoboTwin-MeM <b>96.3%</b></button>
+                <button role="tab" data-leaderboard="rmbench" aria-selected="false">RMBench <b>85.3%</b></button>
+                <button role="tab" data-leaderboard="real" aria-selected="false">Real world <b>80.9%</b></button>
+              </div>
+              <div id="all-benchmark-boards" class="leaderboard-stage"></div>
+            </section>
+          </div>
+          <div class="task-breakdown">
+            <h3 class="breakdown-heading"><button type="button" id="table-toggle" aria-expanded="false" aria-controls="task-breakdown-body"><span>Task-by-task results</span><span class="breakdown-chevron" aria-hidden="true"></span></button></h3>
+            <div id="task-breakdown-body" hidden>
+              <div class="breakdown-controls">
+                <div class="result-switch" role="group" aria-label="Results benchmark">
+                  <button data-results="robotwin" aria-pressed="true">RoboTwin-MeM</button>
+                  <button data-results="rmbench" aria-pressed="false">RMBench</button>
+                  <button data-results="real" aria-pressed="false">Real world</button>
+                </div>
+                <label>Compare with <select id="compare-method" aria-label="Comparison method"></select></label>
+              </div>
+              <h4 id="board-title">RoboTwin-MeM</h4>
+              <p class="table-scroll-hint" hidden>Scroll horizontally to compare; task names stay visible.</p>
+              <div class="table-scroll" role="region" aria-label="Per-task benchmark results">
+                <table id="benchmark-table">
+                  <thead id="board-head"></thead>
+                  <tbody id="board-body"></tbody>
+                </table>
+              </div>
+              <p class="quiet" id="board-note"></p>
+            </div>
+          </div>
+          <details id="rollouts" class="rollout-section experiment-fold" open>
+            <summary><span>Task demos</span><span class="breakdown-chevron" aria-hidden="true"></span></summary>
+            <div class="experiment-fold-body">
+              <div class="benchmark-tabs" role="tablist" aria-label="Recording benchmark">
+                <button role="tab" id="tab-robotwin" aria-selected="true" aria-controls="gallery-panel" data-suite="robotwin">RoboTwin-MeM <span>8 tasks</span></button>
+                <button role="tab" id="tab-rmbench" aria-selected="false" aria-controls="gallery-panel" data-suite="rmbench">RMBench <span>9 tasks</span></button>
+                <button role="tab" id="tab-real" aria-selected="false" aria-controls="gallery-panel" data-suite="real">Real world <span>7 task groups</span></button>
+              </div>
+              <div class="rollout-split">
+                <div>
+                  <div id="episode-overview" hidden></div>
+                  <div id="gallery-panel" role="tabpanel" aria-labelledby="tab-robotwin">
+                    <div class="gallery-layout">
+                      <div class="main-recording">
+                        <div class="recording-top"><span id="recording-suite">RoboTwin-MeM</span><span class="recording-platform" id="recording-platform"></span></div>
+                        <div class="recording-screen">
+                          <video
+                            id="recording-player"
+                            controls="controls"
+                            playsinline=""
+                            preload="none"
+                            aria-label="Selected task video"
+                            muted=""
+                            loop=""
+                          ></video>
+                          <div class="video-fallback" hidden id="video-fallback">
+                            <strong>This recording could not load.</strong>
+                            <button id="retry-video" class="button secondary">Try again</button>
+                          </div>
+                        </div>
+                        <div class="recording-caption">
+                          <div>
+                            <h3 id="recording-title" tabindex="-1"></h3>
+                            <p id="recording-setting"></p>
+                          </div>
+                        </div>
+                        <p class="recording-note" id="recording-note"></p>
+                      </div>
+                      <aside class="config-panel">
+                        <div class="config-heading"><span class="eyebrow">CONFIGURATION</span><span id="config-count"></span></div>
+                        <div id="platform-switch" class="platform-switch" role="group" aria-label="Robot platform"></div>
+                        <p id="config-help"></p>
+                        <div id="config-grid" class="config-grid"></div>
+                        <div id="config-details" class="config-details"></div>
+                      </aside>
+                    </div>
+                  </div>
+                  <div class="gallery-footer">
+                    <p id="gallery-summary"></p>
+                    <button type="button" class="button secondary" id="copy-recording" disabled>Copy recording link</button>
+                    <span id="copy-recording-status" role="status"></span>
+                    <button class="text-button" id="next-recording">Next configuration <span>＋</span></button>
+                  </div>
+                  <details class="collection-wall">
+                    <summary>Explore 32 task settings together</summary>
+                    <div class="wall-window">
+                      <video
+                        id="wall-video"
+                        loop=""
+                        muted=""
+                        playsinline=""
+                        preload="none"
+                        data-poster="assets/wall-poster.jpg"
+                        data-src="media/v5/wall32.mp4?v=11.1"
+                        aria-label="Dynamic montage of 32 distinct robot recordings"
+                        controls="controls"
+                      ></video>
+                      <button id="wall-toggle" class="wall-control">Pause montage</button>
+                    </div>
+                  </details>
+                </div>
+                <aside class="task-sidebar" aria-label="Task navigation">
+                  <h3>Choose a task</h3>
+                  <button id="show-episode-overview" type="button" aria-pressed="true">Overview</button>
+                  <div class="task-strip" id="task-strip" role="group" aria-label="Choose a task"></div>
+                </aside>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="analysis" class="paper-analysis section-wrap" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">Analysis</h2>
+        <details id="evidence-lab" class="evidence-lab experiment-fold" open>
+          <summary><span>Ablations and memory tests</span><span class="breakdown-chevron" aria-hidden="true"></span></summary>
+          <div class="experiment-fold-body">
+            <figure class="ablation-figure">
+              <img
+                loading="lazy"
+                src="assets/paper-ablation.webp"
+                width="1744"
+                height="445"
+                alt="Three plots compare memory configurations, query supervision, and LoRA gains across task complexities."
+              >
+              <figcaption>With a keyframe bank and no memory queries, adding RPA raises mean success from 54.0% to 90.0%.</figcaption>
+              <button
+                type="button"
+                class="figure-open text-button"
+                data-open-figure=".ablation-figure img"
+                data-figure-title="Component ablations"
+              >Expand figure</button>
+            </figure>
+            <div id="memory-tests" class="lab-tabs" role="tablist" aria-label="Memory experiments">
+              <button role="tab" data-lab="0" aria-selected="true"><span>Accessibility</span>When to retain</button>
+              <button role="tab" data-lab="1" aria-selected="false"><span>Decodability</span>How to adapt</button>
+              <button role="tab" data-lab="2" aria-selected="false"><span>Behavioral reliance</span>What drives the action</button>
+            </div>
+            <div id="lab-panel" class="lab-panel" role="tabpanel" aria-labelledby="lab-question">
+              <div class="lab-copy">
+                <p id="lab-kicker" class="eyebrow"></p>
+                <h3 id="lab-question"></h3>
+                <p id="lab-finding"></p>
+                <div id="lab-metric"></div>
+                <details class="lab-protocol">
+                  <summary>Experimental protocol</summary>
+                  <p id="lab-protocol-text"></p>
+                </details>
+              </div>
+              <div class="lab-graphic">
+                <div id="lab-viz"></div>
+                <button id="lab-replay" class="lab-replay">Replay animation</button>
+              </div>
+            </div>
+            <details id="motion-details">
+              <summary>Details · Motion context and task success</summary>
+              <div class="window-explorer" id="motion-window-explorer">
+                <header>
+                  <div>
+                    <h3>How much motion context helps?</h3>
+                    <p>Closed-loop RoboTwin-MeM evaluation · 50 shared seeds per task</p>
+                  </div>
+                  <output id="motion-window-value" for="motion-window-slider">20 s</output>
+                </header>
+                <label for="motion-window-slider">Motion available to the selector</label>
+                <input id="motion-window-slider" type="range" min="0" max="4" step="1" value="4" aria-valuetext="20 seconds">
+                <div class="motion-window-ticks" role="group" aria-label="Motion windows">
+                  <button type="button" data-window-index="0">0 s</button>
+                  <button type="button" data-window-index="1">2 s</button>
+                  <button type="button" data-window-index="2">5 s</button>
+                  <button type="button" data-window-index="3">10 s</button>
+                  <button type="button" data-window-index="4" aria-pressed="true">20 s</button>
+                </div>
+                <div id="motion-window-bars" class="motion-window-bars"></div>
+                <p class="window-note" id="motion-window-note" aria-live="polite"></p>
+                <p class="window-source">Main paper Figure 3. Each row is a separate task.</p>
+              </div>
+            </details>
+          </div>
+        </details>
+      </section>
+      <section class="end-section section-wrap">
+        <img src="assets/s2mem-logo.webp" alt="S²Mem" width="1224" height="468">
+        <h2>From a fleeting cue<br>to the next right action.</h2>
+        <div class="hero-actions">
+          <a class="button primary" href="#project-film">Watch the full film</a>
+          <a href="#rollouts" class="button secondary">Explore the settings</a>
+        </div>
+        <p>From Sparse Cues to Decision-Relevant Memory<br>in Vision-Language-Action Models</p>
+      </section>
+    </main>
+    <footer class="section-wrap">
+      <a class="brand" href="#top"><img src="assets/s2mem-logo.webp" alt="S²Mem" width="1224" height="468"></a>
+      <span>© 2026 S²Mem authors</span>
+      <a href="https://github.com/JiahangBai/s2mem-project-page">Website source</a>
+    </footer>
+    <dialog id="film-dialog" class="film-dialog" aria-labelledby="film-title">
+      <div class="dialog-top">
+        <h2 id="film-title">S²Mem · The full overview</h2>
+        <button class="dialog-close" aria-label="Close film">Close ✕</button>
+      </div>
+      <div id="film-modal-slot"></div>
+      <p id="film-info">Project overview, benchmark comparisons, and robot recordings.</p>
+    </dialog>
+    <dialog id="image-dialog" class="image-dialog" aria-labelledby="figure-title">
+      <div class="figure-toolbar">
+        <h2 id="figure-title">S²Mem architecture</h2>
+        <div class="buttons">
+          <button type="button" id="figure-size" aria-pressed="false">Zoom 100%</button>
+          <a id="figure-original" href="assets/method-architecture-hd.webp" target="_blank" rel="noopener">Open original</a>
+          <button type="button" class="dialog-close" aria-label="Close image">Close ✕</button>
+        </div>
+      </div>
+      <div
+        class="figure-viewport"
+        data-zoom="fit"
+        tabindex="0"
+        role="region"
+        aria-label="Figure detail; scroll to explore when zoomed"
+      ><img decoding="async" alt="Full S²Mem architecture" width="3400" height="1986"></div>
+    </dialog>
+    <script defer src="scripts/film-player.js"></script>
+    <script defer src="scripts/benchmarks.js"></script>
+    <script defer src="scripts/method-walkthrough.js"></script>
+    <script defer src="scripts/task-demos.js"></script>
+    <script defer src="scripts/film-presentation.js"></script>
+    <script defer src="scripts/project-page.js"></script>
+    <script defer src="scripts/reading-tools.js"></script>
+    <script defer src="scripts/film-speed-labels.js"></script>
+  </body>
+</html>

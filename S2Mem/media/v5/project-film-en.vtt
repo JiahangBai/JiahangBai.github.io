@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:05.030 --> 00:00:07.539 line:99%,end
+Once the covers are closed, the robot can’t tell
+
+00:00:07.539 --> 00:00:10.048 line:99%,end
+which block it saw first from the current view.
+
+00:00:12.197 --> 00:00:14.291 line:99%,end
+Inference sparsity means useful visual clues appear
+
+00:00:14.291 --> 00:00:16.684 line:99%,end
+briefly. Training sparsity means only a few actions
+
+00:00:16.684 --> 00:00:19.675 line:99%,end
+reveal that the clue was needed. The policy has to
+
+00:00:19.675 --> 00:00:22.667 line:99%,end
+retain the cue, read it later, and act on it.
+
+00:00:22.897 --> 00:00:24.967 line:99%,end
+MEM scores frames at eviction
+
+00:00:24.967 --> 00:00:28.217 line:99%,end
+using motion observed after each frame.
+
+00:00:28.287 --> 00:00:30.717 line:99%,end
+RPA uses LoRA to preserve historical readout
+
+00:00:30.717 --> 00:00:32.687 line:99%,end
+for the action expert.
+
+00:00:32.787 --> 00:00:34.597 line:99%,end
+MPE trains memory queries to reconstruct
+
+00:00:34.597 --> 00:00:36.817 line:99%,end
+a masked event from the remaining context.
+
+00:00:39.597 --> 00:00:43.367 line:99%,end
+RoboTwin-MeM mean success: 96.3%.
+
+00:00:43.997 --> 00:00:47.161 line:99%,end
+RMBench mean success: 85.3%.
+
+00:00:47.797 --> 00:00:51.379 line:99%,end
+Real-world mean success: 80.9%.
+
+00:00:52.197 --> 00:00:54.049 line:99%,end
+The baseline repeats a press.
+
+00:00:54.049 --> 00:00:57.381 line:99%,end
+In the separate S²Mem run, watch one left press
+
+00:00:57.381 --> 00:00:59.233 line:99%,end
+followed by two middle presses.
+
+00:01:13.330 --> 00:01:15.592 line:99%,end
+A replacement button tests whether counting
+
+00:01:15.592 --> 00:01:17.100 line:99%,end
+transfers to new hardware.
+
+00:01:22.330 --> 00:01:25.080 line:99%,end
+Smaller cups change the appearance of the covers.
+
+00:01:25.080 --> 00:01:27.487 line:99%,end
+The revealed color still determines the target.
+
+00:01:31.030 --> 00:01:33.756 line:99%,end
+Larger covers change the grasp and the reveal while
+
+00:01:33.756 --> 00:01:35.574 line:99%,end
+the color instruction stays the same.
+
+00:01:39.230 --> 00:01:41.294 line:99%,end
+The cup stays down on this attempt.
+
+00:01:41.294 --> 00:01:43.358 line:99%,end
+Watch the arm move away, come back,
+
+00:01:43.358 --> 00:01:46.011 line:99%,end
+and lift the cup to reveal the second block.
+
+00:01:49.130 --> 00:01:52.464 line:99%,end
+Eight views play in parallel, then expand into a
+
+00:01:52.464 --> 00:01:54.316 line:99%,end
+broader collection of real-robot recordings.
+
+00:01:58.063 --> 00:02:00.774 line:99%,end
+Memory and adaptation work together. Queries benefit
+
+00:02:00.774 --> 00:02:03.872 line:99%,end
+from reconstructing past events. The LoRA gain grows
+
+00:02:03.872 --> 00:02:06.583 line:99%,end
+as the number of task configurations increases.
+
+00:02:06.797 --> 00:02:09.641 line:99%,end
+With LoRA, identity probe accuracy rises from
+
+00:02:09.641 --> 00:02:11.267 line:99%,end
+seventy-six to ninety-three percent.
+
+00:02:12.163 --> 00:02:14.570 line:99%,end
+Switching only visual history changes the target
+
+00:02:14.570 --> 00:02:16.633 line:99%,end
+correctly in forty-six of fifty pairs.
+
+00:02:17.197 --> 00:02:19.472 line:99%,end
+Retain the evidence. Preserve the reader.
+
+00:02:19.472 --> 00:02:20.989 line:99%,end
+Use history to act.
