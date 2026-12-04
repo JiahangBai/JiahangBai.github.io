@@ -207,7 +207,7 @@ section{border:0;border-top:1px solid var(--line);border-radius:0;background:tra
 #about .intro-name { grid-area: name; align-self: end }
 #about .role { margin-bottom: 0 }
 #about .photo { grid-area: photo }
-#about .portrait { width: 128px; height: 128px }
+#about .portrait { width: 152px; height: 152px }
 #about .links { grid-area: links; align-self: start; margin-top: 12px }
 #about .intro-story { grid-area: story; max-width: 760px; margin-top: 20px }
 #about .intro-story p:first-child { margin-top: 0 }
@@ -215,5 +215,5 @@ section{border:0;border-top:1px solid var(--line);border-radius:0;background:tra
 @media (max-width:640px) {
   #about { grid-template-areas: "name photo" "links links" "story story"; column-gap: 12px }
   #about .intro-name { align-self: center }
-  #about .portrait { width: 76px; height: 76px }
+  #about .portrait { width: 88px; height: 88px }
 }
