@@ -202,3 +202,18 @@ section{border:0;border-top:1px solid var(--line);border-radius:0;background:tra
 
 .paper-resources { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin: .4rem 0; font-size: .9em; }
 .paper-resources span { color: var(--muted); }
+
+#about { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "name photo" "links photo" "story story"; gap: 0 24px }
+#about .intro-name { grid-area: name; align-self: end }
+#about .role { margin-bottom: 0 }
+#about .photo { grid-area: photo }
+#about .portrait { width: 128px; height: 128px }
+#about .links { grid-area: links; align-self: start; margin-top: 12px }
+#about .intro-story { grid-area: story; max-width: 760px; margin-top: 20px }
+#about .intro-story p:first-child { margin-top: 0 }
+#about .intro-story p:last-child { margin-bottom: 0 }
+@media (max-width:640px) {
+  #about { grid-template-areas: "name photo" "links links" "story story"; column-gap: 12px }
+  #about .intro-name { align-self: center }
+  #about .portrait { width: 76px; height: 76px }
+}

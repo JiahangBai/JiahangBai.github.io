@@ -6,18 +6,13 @@
 <meta name="description" content="白佳航，吉林大学本科生，研究方向为具身智能、机器人学习和视觉语言动作模型中的记忆。">
 <link rel="canonical" href="https://jiahangbai.github.io/">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="site.css?v=alpine-theme-2">
+<link rel="stylesheet" href="site.css?v=intro-layout-1">
 
 </head>
 <body>
 <nav aria-label="主导航"><div class="wrap"><a class="name" href="#about">白佳航</a><a href="#research">研究兴趣</a><a href="#ongoing">论文</a><a href="#experience">科研经历</a><a href="#education">教育经历</a><a href="#honors">竞赛与奖项</a><a class="language-switch" href="index.html" hreflang="en" lang="en">English</a><button hidden type="button" class="theme-switch" data-dark="深色模式" data-light="浅色模式"></button></div></nav>
 <main class="wrap">
-<header id="about"><div><h1>白佳航 <span lang="en">Jiahang Bai</span></h1><p class="role">本科生 · 吉林大学人工智能学院</p><p>自从小时候看过《钢铁侠》后，我就一直希望拥有一个像贾维斯一样的搭档：能在我腾不开手时帮我完成物理世界中的任务。这份向往促使我转入吉林大学人工智能学院并投身具身智能研究。从让加速进化 T1 在机器人足球赛中更快、更稳定地跑位和射门，到教 Baxter 用双手叠衣服，我逐渐确定了自己热爱的方向：让机器人在物理世界中自主行动，并在实践中不断改进。</p><p>大二时，我有幸加入 <a href="https://www.dexmal.com/">Dexmal</a> 实习接触工业界资源，第一次完整经历从问题提出、方法设计到实验验证的 research loop，学习将研究想法转化为可量化的问题，通过训练 loss spike 定位问题、分析 bad cases 反思架构缺陷。从参与 Dexbotic 开发与模型集成，到调研 VLA 预训练数据、设计具身推理监督任务，我对 VLA 的理解逐渐深入。</p><p>在此过程中，我找到了三个感兴趣的研究问题：如何让机器人利用历史上下文中的记忆？如何通过触觉表征理解接触状态？如何利用在线强化学习让 VLA 从执行结果中持续改进？围绕这些问题，我完成了独立一作 <a href="#s2mem">S²Mem</a>，并参与了 EvoTac-VLA 和 Sight-RLT，形成了第一阶段的研究积累。</p><div class="links"><a href="mailto:baijh2323@mails.jlu.edu.cn">邮箱</a><a href="https://github.com/JiahangBai">GitHub</a><a href="https://xhslink.cn/o/AUrNLGoAuPa" target="_blank" rel="noopener">小红书 · 北极狐</a><a href="https://x.com/arcticfoxJa" target="_blank" rel="noopener">X</a><a href="assets/Jiahang_Bai_Research_CV.pdf?v=20261204-review" target="_blank" rel="noopener">CV(Nov,2027)</a><a href="#s2mem">代表工作</a></div></div><div class="photo"><img class="portrait" src="assets/portrait-mountains.jpg" alt="山谷中的白佳航" width="190" height="190"></div></header>
-<section id="research">
-<h2>研究兴趣</h2>
-<article class="research"><h3>上下文扩展与情境学习</h3><p>S²Mem 研究的是机器人该记住什么。现在我想知道，如果上一次抓取失败，策略能从那次交互里学到什么？我希望随着可用上下文增加，机器人能在测试时利用最近几次尝试，调整下一步动作。</p></article>
-<article class="research"><h3>动作表征</h3><p>看起来相似的两次抓取，一次可能抓稳，另一次却会打滑。我想用灵巧手交互数据训练动作分词器，研究哪些动作差异值得编码，以及这些 token 能否帮助视觉语言模型预测接触的结果。</p></article>
-</section>
+<header id="about"><div class="intro-name"><h1>白佳航 <span lang="en">Jiahang Bai</span></h1><p class="role">本科生 · 吉林大学人工智能学院</p></div><div class="photo"><img class="portrait" src="assets/portrait-mountains.jpg" alt="山谷中的白佳航" width="190" height="190"></div><div class="links"><a href="mailto:baijh2323@mails.jlu.edu.cn">邮箱</a><a href="https://github.com/JiahangBai">GitHub</a><a href="https://xhslink.cn/o/AUrNLGoAuPa" target="_blank" rel="noopener">小红书 · 北极狐</a><a href="https://x.com/arcticfoxJa" target="_blank" rel="noopener">X</a><a href="assets/Jiahang_Bai_Research_CV.pdf?v=20261204-review" target="_blank" rel="noopener">CV(Nov,2027)</a><a href="#s2mem">代表工作</a></div><div class="intro-story"><p>自从小时候看过《钢铁侠》后，我就一直希望拥有一个像贾维斯一样的搭档：能在我腾不开手时帮我完成物理世界中的任务。这份向往促使我转入吉林大学人工智能学院并投身具身智能研究。从让加速进化 T1 在机器人足球赛中更快、更稳定地跑位和射门，到教 Baxter 用双手叠衣服，我逐渐确定了自己热爱的方向：让机器人在物理世界中自主行动，并在实践中不断改进。</p><p>大二时，我有幸加入 <a href="https://www.dexmal.com/">Dexmal</a> 实习接触工业界资源，第一次完整经历从问题提出、方法设计到实验验证的 research loop，学习将研究想法转化为可量化的问题，通过训练 loss spike 定位问题、分析 bad cases 反思架构缺陷。从参与 Dexbotic 开发与模型集成，到调研 VLA 预训练数据、设计具身推理监督任务，我对 VLA 的理解逐渐深入。</p><p>在此过程中，我找到了三个感兴趣的研究问题：如何让机器人利用历史上下文中的记忆？如何通过触觉表征理解接触状态？如何利用在线强化学习让 VLA 从执行结果中持续改进？围绕这些问题，我完成了独立一作 <a href="#s2mem">S²Mem</a>，并参与了 EvoTac-VLA 和 Sight-RLT，形成了第一阶段的研究积累。</p></div></header>
 <section id="ongoing">
 <h2>精选论文</h2>
 <article class="paper-row featured-paper" id="s2mem">
@@ -41,6 +36,11 @@
 <li><img class="coauthor-architecture" src="assets/evotac-architecture.png" alt="EvoTac-VLA architecture" loading="lazy">EvoTac-VLA: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation<br><span class="details">中国科学技术大学 · 北京理工大学 · Dexmal · 汕头大学</span><br><span class="paper-status">Under review · 共同作者</span><br>视触觉预测与接触动力学建模 · 较 FTP-1，UniVTAC 83.50%（+16.83 pp），OpenViTac 70.16%（+9.50 pp），真机 77.3%（+25.3 pp）<div class="paper-resources"><span>[arXiv · Coming soon]</span> <span>[Code · Coming soon]</span> <span>[Project · Coming soon]</span></div></li>
 <li><img class="coauthor-architecture" src="assets/sight-rlt-architecture.png" alt="Sight-RLT architecture" loading="lazy">Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models<br><span class="details">香港城市大学 · 悉尼大学 · Dexmal</span><br><span class="paper-status">Under review · 共同作者</span><br>融合 hidden pooling 与 Action-Q 用于在线 RL · ManiSkill-Fine 较 RLT 相对提升 22.3%／26.7%（已见／未见）<div class="paper-resources"><span>[arXiv · Coming soon]</span> <span>[Code · Coming soon]</span> <a href="https://thesleepypig.github.io/Sight-RLT-web/">[Project]</a></div></li>
 </ul>
+</section>
+<section id="research">
+<h2>研究兴趣</h2>
+<article class="research"><h3>上下文扩展与情境学习</h3><p>S²Mem 研究的是机器人该记住什么。现在我想知道，如果上一次抓取失败，策略能从那次交互里学到什么？我希望随着可用上下文增加，机器人能在测试时利用最近几次尝试，调整下一步动作。</p></article>
+<article class="research"><h3>动作表征</h3><p>看起来相似的两次抓取，一次可能抓稳，另一次却会打滑。我想用灵巧手交互数据训练动作分词器，研究哪些动作差异值得编码，以及这些 token 能否帮助视觉语言模型预测接触的结果。</p></article>
 </section>
 
 <section id="patents">
