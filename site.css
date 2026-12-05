@@ -120,13 +120,12 @@ nav a:hover,.links a:hover{color:var(--blue)}
 .paper-architecture{width:100%;max-width:420px;height:auto;align-self:center}.coauthor-architecture{float:right;width:210px;max-width:34%;height:auto;margin:0 0 12px 20px}.ongoing-list li{display:flow-root}@media(max-width:600px){.coauthor-architecture{width:145px;margin-left:12px}}
 
 /* An alpine palette drawn from the portrait, with quieter section boundaries. */
-:root{--ink:#20332e;--muted:#50625b;--blue:#216553;--line:#d9ded5}
-body{background:#f8f8f3}
-header{background:radial-gradient(ellipse at top right,#e3eee4,transparent 60%),#fffefa;border-radius:12px}
+:root{--ink:#20332e;--muted:#50625b;--blue:#216553;--line:#d7e1da}
+body{background:#fafbf8}
+header{background:linear-gradient(115deg,#fff 38%,#e9f2eb);border-radius:12px}
 h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}
 section{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
-.featured-paper{background:#edf3ed;border-color:#cbd9cc}
-.award-feature{background:#fcfcf8}
+.featured-paper,.award-feature{background:#eff5ef}
 .paper-metrics strong{color:var(--blue);font-variant-numeric:tabular-nums}
 .links a:last-child:hover{background:#174c40}
 @media(min-width:760px){
@@ -155,18 +154,18 @@ section{border:0;border-top:1px solid var(--line);border-radius:0;background:tra
   --ink: #e5eee8;
   --muted: #b0c1b8;
   --blue: #92d6ba;
-  --line: #39433e;
-  --surface: #202624;
-  --raised: #26322d;
+  --line: #364a40;
+  --surface: #19251f;
+  --raised: #23342b;
 }
-[data-theme="dark"] body { background: #171b19 }
+[data-theme="dark"] body { background: #121b16 }
 [data-theme="dark"] nav,
 [data-theme="dark"] .paper-metrics > div,
 [data-theme="dark"] .links a,
 [data-theme="dark"] .like-button:not([aria-disabled="true"]):hover { background: var(--surface) }
-[data-theme="dark"] header { background: radial-gradient(ellipse at top right,#293931,transparent 60%),var(--surface) }
-[data-theme="dark"] .award-feature { background: var(--surface) }
+[data-theme="dark"] header { background: linear-gradient(115deg,var(--surface) 38%,#23392e) }
 [data-theme="dark"] .featured-paper,
+[data-theme="dark"] .award-feature,
 [data-theme="dark"] .lead-role { background: var(--raised) }
 [data-theme="dark"] .lead-role { color: var(--blue) }
 [data-theme="dark"] .research p,
@@ -218,9 +217,3 @@ section{border:0;border-top:1px solid var(--line);border-radius:0;background:tra
   #about .intro-name { align-self: center }
   #about .portrait { width: 88px; height: 88px }
 }
-
-/* Keep inline references recognizable in both themes. */
-.intro-story a, .hobbies p a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); text-underline-offset: .19em }
-.intro-story a:hover, .hobbies p a:hover { text-decoration-color: currentColor }
-::selection { background: #cde4d5; color: #192d24 }
-[data-theme="dark"] ::selection { background: #385b4b; color: #f4f8f4 }
