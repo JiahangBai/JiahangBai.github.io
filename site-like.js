@@ -1,3 +1,19 @@
+// Isolate local previews from the public counter.
+if (location.hostname !== 'jiahangbai.github.io') {
+  const box = document.querySelector('.site-like');
+  const btn = box.querySelector('button');
+  const label = box.querySelector('.like-label');
+  const key = 'within-reach-preview-liked';
+  const renderLike=()=>{
+    btn.setAttribute('aria-disabled','true');
+    box.querySelector('.like-heart').textContent='♥';
+    label.textContent=box.dataset.likedLabel;
+  };
+  btn.title = document.documentElement.lang.startsWith('zh') ? '仅限本地预览' : 'Local preview only';
+  try { if (localStorage.getItem(key)) renderLike() } catch {}
+  btn.onclick=()=>{renderLike();try{localStorage.setItem(key,'1')}catch{}};
+  box.hidden=false;
+} else {
 const likeControl = document.querySelector('.site-like');
 
 if (likeControl) {
@@ -96,4 +112,5 @@ if (likeControl) {
   render();
   likeControl.hidden = false;
   refreshCount();
+}
 }

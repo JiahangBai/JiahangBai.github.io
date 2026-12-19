@@ -1,132 +1,420 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>白佳航 | 吉林大学</title>
-<meta name="description" content="白佳航，吉林大学本科生，研究方向为具身智能、机器人学习和视觉语言动作模型中的记忆。">
-<link rel="canonical" href="https://jiahangbai.github.io/">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="site.css?v=interests-columns">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白佳航 · 具身智能 · 吉林大学</title>
+<meta content="白佳航，吉林大学本科生，研究方向为具身智能、机器人学习和视觉语言动作模型中的记忆。" name="description"/>
+<link rel="canonical" href="https://jiahangbai.github.io/zh.html">
+<link rel="alternate" hreflang="en" href="https://jiahangbai.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://jiahangbai.github.io/zh.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>try { if(localStorage.getItem("homepage-theme")==="dark") document.documentElement.dataset.theme="dark" } catch {}</script>
+<link rel="stylesheet" href="reach.css?v=7">
+<script defer src="reach.js?v=7"></script>
+<script defer src="site-like.js"></script>
 </head>
 <body>
-<nav aria-label="主导航"><div class="wrap"><a class="name" href="#about">白佳航</a><a href="#research">研究兴趣</a><a href="#ongoing">论文</a><a href="#experience">科研经历</a><a href="#education">教育经历</a><a href="#honors">竞赛与奖项</a><a class="language-switch" href="index.html" hreflang="en" lang="en">English</a><button hidden type="button" class="theme-switch" data-dark="深色模式" data-light="浅色模式"></button></div></nav>
-<main class="wrap">
-<header id="about"><div class="intro-name"><h1>白佳航 <span lang="en">Jiahang Bai</span></h1><p class="role">本科生 · 吉林大学人工智能学院</p></div><div class="photo"><img class="portrait" src="assets/portrait-mountains.jpg" alt="山谷中的白佳航" width="190" height="190"></div><div class="links"><a href="mailto:baijh2323@mails.jlu.edu.cn">邮箱</a><a href="https://github.com/JiahangBai">GitHub</a><a href="https://scholar.google.com/citations?user=Y4nSx00AAAAJ">Google Scholar</a><a href="assets/Jiahang_Bai_Research_CV.pdf?v=scholar-20261206" target="_blank" rel="noopener">CV(Nov,2027)</a><a href="https://xhslink.cn/o/AUrNLGoAuPa" target="_blank" rel="noopener">小红书 · 北极狐</a><a href="https://x.com/arcticfoxJa" target="_blank" rel="noopener">X</a><a href="#s2mem">代表工作</a></div><div class="intro-story"><p>自从小时候看过《钢铁侠》后，我就一直希望拥有一个像贾维斯一样的搭档：能在我腾不开手时帮我完成物理世界中的任务。这份向往促使我转入吉林大学人工智能学院并投身具身智能研究。从让加速进化 T1 在机器人足球赛中更快、更稳定地跑位和射门，到教 Baxter 用双手叠衣服，我逐渐确定了自己热爱的方向：让机器人在物理世界中自主行动，并在实践中不断改进。</p><p>大二时，我有幸加入 <a href="https://www.dexmal.com/">Dexmal</a> 实习接触工业界资源，第一次完整经历从问题提出、方法设计到实验验证的 research loop，学习将研究想法转化为可量化的问题，通过训练 loss spike 定位问题、分析 bad cases 反思架构缺陷。从参与 Dexbotic 开发与模型集成，到调研 VLA 预训练数据、设计具身推理监督任务，我对 VLA 的理解逐渐深入。</p><p>在此过程中，我找到了三个感兴趣的研究问题：如何让机器人利用历史上下文中的记忆？如何通过触觉表征理解接触状态？如何利用在线强化学习让 VLA 从执行结果中持续改进？围绕这些问题，我完成了独立一作 <a href="#s2mem">S²Mem</a>，并参与了 EvoTac-VLA 和 Sight-RLT，形成了第一阶段的研究积累。</p></div></header>
-<section id="ongoing">
-<h2>精选论文</h2>
-<article class="paper-row featured-paper" id="s2mem">
-  <div>
-    <h3>S²Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models</h3>
-    <p class="details"><strong>Jiahang Bai</strong><sup>1,2</sup>, Leyang Wang<sup>2,3</sup>, Zixuan Huang<sup>2,4</sup>, Wenxuan Guo<sup>2,5</sup>, Xutao Sun<sup>1</sup>, Kaixi Ying<sup>1</sup>, Xiaowen Qin<sup>1</sup>, Ze Chen<sup>2</sup>, Erjin Zhou<sup>2</sup>, Yixing Gao<sup>1</sup></p>
-    <p class="details">¹ 吉林大学 · ² Dexmal · ³ 中国科学技术大学 · ⁴ 香港城市大学 · ⁵ 清华大学</p>
-    <p class="paper-status">Under review · 独立一作</p>
-    <p class="paper-description">长程操作的关键线索往往只出现片刻，而多数示范动作只需当前画面，模型很少获得必须利用历史的监督信号。帧移出短时窗口时，S²Mem 根据该帧之后的本体运动决定是否将其写入长时记忆，再用事件对齐的掩蔽预测训练记忆查询恢复冻结的 DINOv2 特征。动作训练时冻结预训练 VLM 主干，用 LoRA 适配语言模型以减小表征漂移。</p>
-    <div class="paper-resources"><a href="https://arxiv.org/abs/2612.06133">[arXiv]</a> <span>[Code · Coming soon]</span> <a href="https://jiahangbai.github.io/S2Mem/">[Project]</a></div>
-    <dl class="paper-metrics">
-      <div><dt>RoboTwin-MeM</dt><dd><strong>96.3%</strong><span>较 EventVLA 高 21.1 个百分点</span></dd></div>
-      <div><dt>RMBench</dt><dd><strong>85.3%</strong><span>较 EventVLA 高 17.5 个百分点</span></dd></div>
-      <div><dt>真机平均 · 两种机型、七种设置</dt><dd><strong>80.9%</strong><span>较最强基线高 41.4 个百分点</span></dd></div>
-    </dl>
+
+<a href="#ongoing" class="skip">跳转到论文</a>
+<header class="bar">
+ <div class="wrap bar-inner">
+    <a class="brand" href="#about"><img alt="" src="assets/mark.svg" width="34" height="34">Within Reach</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#about">关于我</a><a href="#ongoing">论文</a><a href="#research">研究兴趣</a><a href="#experience">科研经历</a>
+      <div class="more">
+        <button class="subtoggle" aria-expanded="false" aria-controls="subnav">更多<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="subnav"><a href="#bio">个人简介</a><a href="#open-source">开源贡献</a><a href="#education">教育经历</a><a href="#honors">竞赛与奖项</a><a href="#hobbies">科研之外</a><a href="#origin">故事的起点</a></div>
+      </div>
+    </nav>
+    <div class="tools">
+      <a class="language" href="index.html" hreflang="en" lang="en"><svg class="ico i-globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.6"/><path d="M2.4 12h19.2"/></svg>EN</a>
+      <button class="mode" aria-label="深色模式" hidden><svg class="ico i-moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2a9.3 9.3 0 0 1-11-11.1 9.3 9.3 0 1 0 11 11.1Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.9"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button class="navtoggle" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><svg class="ico i-menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="ico i-close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+ </div>
+</header>
+<main>
+
+<section id="about" class="hero" aria-labelledby="name">
+ <div class="valley" aria-hidden="true"></div>
+ <div class="horizon" aria-hidden="true"></div>
+ <canvas id="particles" aria-hidden="true"></canvas>
+ <div class="wrap hero-in">
+  <div class="identity">
+    <div class="eyebrow"><span class="pulse"></span>Embodied AI Research</div>
+    <h1 id="name">白佳航 <span lang="en">Jiahang Bai</span></h1>
+    <p class="affiliation">吉林大学人工智能学院 <b>·</b> 本科生</p>
+    <div class="mission">
+      <p class="goal">为现实世界打造一个 <a href="#origin">JARVIS</a>。</p>
+      <p>我希望有一天，每个人都能拥有一个与自己共同学习的<span>机器人搭档，</span><span>一起完成独自做不到的事。</span></p>
+      <p>我研究机器人如何记住关键信息、<span>感知接触变化，</span><span>并从一次次尝试中学习。</span></p>
+    </div>
+    <div class="actions">
+      <a class="primary" href="#ongoing">代表工作<svg class="ico i-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <a class="cv" href="assets/Jiahang_Bai_Research_CV.pdf" target="_blank" rel="noopener"><svg class="ico i-file" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zm0 0v6h6M8 13h8m-8 4h6"/></svg>简历<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+      <a class="biolink" href="#bio">我的故事<svg class="ico i-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <div class="social"><a href="mailto:baijh2323@mails.jlu.edu.cn" aria-label="邮箱"><svg class="ico i-mail" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.4"/><path d="m3 6 9 7 9-7"/></svg>邮箱</a><a href="https://github.com/JiahangBai" aria-label="GitHub"><svg class="ico i-github" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 1.2a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.08c-3.06.66-3.7-1.3-3.7-1.3-.5-1.26-1.22-1.59-1.22-1.59-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.9.1-.7.39-1.19.7-1.46-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.14-2.95-.12-.28-.5-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.12 2.92.7.76 1.13 1.74 1.13 2.94 0 4.23-2.57 5.16-5.02 5.44.4.34.74 1 .74 2.04v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1.2Z"/></svg>GitHub</a><a href="https://scholar.google.com/citations?user=Y4nSx00AAAAJ" aria-label="Google Scholar"><svg class="ico i-scholar" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/></svg>Scholar</a><a href="https://x.com/arcticfoxJa" aria-label="X"><svg class="ico i-x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l13 18h-5zM3 21l7.6-8.4m2.9-3.2L19.5 3"/></svg></a><a href="https://xhslink.cn/o/AUrNLGoAuPa" aria-label="小红书 · 北极狐"><svg class="ico i-book" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5Q8 3 12 6q4-3 9-1.5v15Q16 18 12 21q-4-3-9-1.5zM12 6v15"/></svg>小红书</a></div>
   </div>
-  <img class="paper-architecture" src="assets/s2mem-architecture-2026.png" alt="S²Mem architecture" loading="lazy">
-</article>
-<h3 class="ongoing-title">合作论文</h3>
-<ul class="details ongoing-list">
-<li><img class="coauthor-architecture" src="assets/evotac-architecture.png" alt="EvoTac-VLA architecture" loading="lazy">EvoTac-VLA: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation<br><span class="details">中国科学技术大学 · 北京理工大学 · Dexmal · 汕头大学</span><br><span class="paper-status">Under review · 共同作者</span><br>视触觉预测与接触动力学建模 · 较 FTP-1，UniVTAC 83.50%（+16.83 pp），OpenViTac 70.16%（+9.50 pp），真机 77.3%（+25.3 pp）<div class="paper-resources"><a href="https://arxiv.org/abs/2612.09116">[arXiv]</a> <span>[Code · Coming soon]</span> <a href="https://diopwang.github.io/EvoTac-VLA/">[Project]</a></div></li>
-<li><img class="coauthor-architecture" src="assets/sight-rlt-architecture.png" alt="Sight-RLT architecture" loading="lazy">Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models<br><span class="details">香港城市大学 · 悉尼大学 · Dexmal</span><br><span class="paper-status">Under review · 共同作者</span><br>融合 hidden pooling 与 Action-Q 用于在线 RL · ManiSkill-Fine 较 RLT 相对提升 22.3%／26.7%（已见／未见）<div class="paper-resources"><a href="https://arxiv.org/abs/2612.07033">[arXiv]</a> <span>[Code · Coming soon]</span> <a href="https://thesleepypig.github.io/Sight-RLT-web/">[Project]</a></div></li>
-</ul>
-</section>
-<section id="research">
-<h2>研究兴趣</h2>
-<article class="research"><h3>A Better Action Generator</h3><p>我关心 VLM 与 Action Expert 之间的落差：能从 VLM 的表征里读出一条线索，并不意味着动作专家真的会用它。在多数动作都能沿着已有轨迹预测时，怎样训练动作生成器，让它在关键一步用上 VLM 的推理，同时保留精细控制所需的精度？</p></article>
-<article class="research"><h3>Learning from Context &amp; Self-Improvement</h3><p>我想知道，机器人怎样才能从几次示范或自己的尝试中学到东西。这种 few-shot learning 难在：多数示范动作仅凭当前画面就能预测，训练中很少有信号告诉策略，历史里的哪条线索应该改变眼前的动作。即使记住了上一次失败，策略还得学会判断哪里出了错、下一次该怎么改。</p></article>
-<article class="research"><h3>Dexterous Manipulation</h3><p>我对灵巧手感兴趣，是因为手指沿着相似的轨迹合拢，一次能抓稳，另一次却会打滑。我想让动作表征记住这种对操作结果有意义的差别。如果能把指尖感受到的接触变化和动作联系起来，换一只结构不同的手，也许还能用上原来学会的技巧。</p></article>
-</section>
-
-<section id="patents">
-<h2>专利申请</h2>
-<h3>具身智能设备控制方法</h3>
-<p>发明人 · 中国发明专利申请已提交</p>
-</section>
-<section id="experience"><h2>科研经历</h2><article class="entry">
-  <img class="logo" src="assets/dexmal.png" alt="Dexmal 标识" loading="lazy">
-  <div>
-    <div class="entry-head"><h3><a href="https://www.dexmal.com/">Dexmal</a></h3><span class="date">2026.01 – 至今</span></div>
-    <p>具身智能算法实习生</p>
-    <p class="details">导师：<a href="https://openreview.net/profile?id=~Ze_Chen8">陈泽</a></p>
-    <ul class="details internship-timeline">
-      <li><strong>2026.01 – 2026.02 · Dexbotic 开发与 π₀ 采样蒸馏</strong> 在 <a href="https://github.com/dexmal/dexbotic">Dexbotic</a>（3.2k stars）中测试模型集成并补充开源模型支持，探索通过去噪步数蒸馏加快动作生成。</li>
-      <li><strong>2026.03 – 2026.05 · DM05 具身推理预训练</strong> 为 DM05（<a href="https://github.com/dexmal/opendm">OpenDM</a>，2.7k stars）设计具身思维链（ECoT）任务与监督信号，覆盖空间定位、任务进度判断与分层规划，并梳理候选训练数据。</li>
-      <li><strong>2026.06 – 2026.07 · VLA 时序上下文建模</strong> 探索 DM05 Memory 如何筛选和读取历史观测。团队后续的 DM05-MEM 系统于 2026 年 8 月<a href="https://github.com/dexmal/opendm#news">登顶 RoboDojo-Sim</a>。</li>
-      <li><strong>2026.08 – 至今 · 算法预研</strong> 独立负责记忆课题，以独立一作完成 S²Mem，并作为共同作者参与触觉 VLA 与在线强化学习研究。三篇工作均在审稿中，相关方法在 RoboTwin-MeM、RMBench、UniVTAC 和 ManiSkill-Fine 上优于所比较的基线。在 DOS-W1、Mobile ALOHA、RealMan 和 ARX 上开展真机评测，并参与百卡级 GPU 分布式训练。</li>
-    </ul>
-  </div>
-</article>
-<article class="entry">
-  <img class="logo intern-logo" src="assets/hkust-gz.png" alt="港科大（广州）标识" loading="lazy">
-  <div><div class="entry-head"><h3><a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a></h3><span class="date">2026 年 7–8 月</span></div>
-  <p>科研实习生（远程）</p><p class="details">导师：<a href="https://kolakivy.github.io/">梁棋炜</a>、许人镜。搭建世界动作模型的多任务强化学习原型，探索用策略采样的轨迹监督前向和逆向动力学模型，并将学到的视觉与动作表征用于策略更新。</p></div>
-</article>
-<article class="entry">
-  <img class="logo intern-logo" src="assets/cas-icon.png" alt="中国科学院标识" loading="lazy">
-  <div><div class="entry-head"><h3><a href="https://zxsq.ucas.ac.cn/login/index/ti">中国科学院大学生创新实践训练计划（科创计划）</a></h3><span class="date">2024 年 12 月–2025 年 6 月</span></div>
-  <p>科研实习生（远程）</p><p class="details">导师：王江浩（中国科学院地理科学与资源研究所）。为社交媒体文本设计 LLM 标注流程，迭代情绪与抑郁相关文本的分类提示词，并探索用生成的标签微调 BERT。</p></div>
-</article>
-
-<article class="entry">
-  <img class="logo intern-logo" src="assets/jlu-ai.png" alt="吉林大学人工智能学院" loading="lazy">
-  <div><div class="entry-head"><h3><a href="https://www.jlu.edu.cn/">吉林大学人形机器人与视觉实验室</a></h3><span class="date">2025 年 12 月至今</span></div>
-  <p>科研实习生</p><p class="details">导师：<a href="https://sai.jlu.edu.cn/info/1094/3451.htm">高一星</a>。复现 OpenVLA 和 π₀.₅，针对叠衣任务进行真机策略微调，并探索失败后的重试能力。</p><p class="details">在 Baxter、睿尔曼和逐际动力 TRON 2 上开展真机实验，并开发 <a href="https://github.com/JiahangBai/AdaChunkWAM">AdaChunkWAM</a>，根据预测的场景变化调整 FastWAM 的动作块长度与重规划间隔。</p></div>
-</article>
-</section>
-
-<section id="open-source">
-<h2>参与的开源项目 · 合计 6k+ stars</h2>
-<article class="research"><div class="open-source-heading"><h3>EventVLA <small class="details">· CoRL 2026</small></h3><a class="repo-stars" href="https://github.com/Sage-PhysicalAI/EventVLA" aria-label="EventVLA GitHub repository, 86 stars"><span aria-hidden="true">★</span> 86 <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">修复 RoboTwin-MeM 训练中的轨迹连续性问题，使同一轨迹在连续批次中保持固定采样槽位，并通过 6 项单元测试和 100 组随机配置验证</p><p class="open-source-pr"><a href="https://github.com/Sage-PhysicalAI/EventVLA/pull/8">已合并 PR #8</a></p></article>
-<article class="research"><div class="open-source-heading"><h3>DM05 / OpenDM</h3><a class="repo-stars" href="https://github.com/dexmal/opendm" aria-label="DM05 / OpenDM GitHub repository, 2.7k stars"><span aria-hidden="true">★</span> 2.7k <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">在 Dexmal 内部 DM05 记忆分支开展实验与测试，评估带记忆策略的长程操作表现</p></article>
-<article class="research"><div class="open-source-heading"><h3>Dexbotic</h3><a class="repo-stars" href="https://github.com/dexmal/dexbotic" aria-label="Dexbotic GitHub repository, 3.2k stars"><span aria-hidden="true">★</span> 3.2k <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">在 Dexmal 内部 VLA 工具库中测试模型集成，并补充开源模型支持</p></article>
-</section>
-<section id="education">
-<h2>教育经历</h2>
-<article class="entry">
-  <img class="logo education-logo" src="assets/jlu-seal.png" alt="吉林大学校徽" loading="lazy">
-  <div>
-    <h3><a href="https://www.jlu.edu.cn/">吉林大学</a></h3>
-    <div class="entry-head"><p>人工智能专业本科</p><p class="date">2024 年至今</p></div>
-    <p class="details"><a href="https://sai.jlu.edu.cn/">人工智能学院 · 综合 GPA 3.73/4.00</a></p>
-    <div class="entry-head"><p>地理信息科学专业本科</p><p class="date">2023–2024 年</p></div>
-  </div>
-</article>
-</section>
-
-<section id="personal">
-<h2>科研之外</h2>
-<h3 id="honors">竞赛与奖项</h3>
-
-<article class="award-feature"><div class="award-year">2026</div><div><a class="award-certificate" href="assets/robocup-2026-public.webp" target="_blank" rel="noopener"><img src="assets/robocup-2026-public.webp" alt="查看 RoboCup 中国赛二等奖证书" loading="lazy"></a><div class="award-label">全国机器人竞赛</div><h3><a href="https://www.caa.org.cn/article/191/6195.html">RoboCup 中国赛 · 类人足球（Large 组）</a></h3><p class="award-result"><a href="assets/robocup-2026-public.webp">全国二等奖</a> <span class="award-divider">/</span> 全国前八</p><p class="lead-role">队长</p><p class="details">设计并开发核心算法，实现机器人站位和回场逻辑，根据真机实验反馈优化移动速度和射门表现。组织队员训练与分工，并负责与赛事方沟通。</p></div></article>
-<article class="award-feature"><div class="award-year">2025</div><div><a class="award-certificate" href="assets/mcm-finalist-2025-public.webp" target="_blank" rel="noopener"><img src="assets/mcm-finalist-2025-public.webp" alt="查看美赛 Finalist 证书" loading="lazy"></a><div class="award-label">美国大学生数学建模竞赛</div><h3>美赛 · Finalist（F 奖）</h3><p class="award-result"><a href="https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/2025_MCM_Problem_C_Results.pdf#page=14">吉林大学 C 题唯一 Finalist（F 奖）· MCM 全球前 2%</a></p><p class="lead-role">队长</p><p class="details">带队完成 2025 年美赛 C 题的问题拆解和模型定义，设计并实现核心算法。主要负责预测奥运金牌数和估计「名教练效应」两项任务，并使用 LSTM 等方法进行奖牌预测。</p></div></article>
-<p class="details">报道 · <a href="https://mp.weixin.qq.com/s/TONbN0jL97cidkeUOd3OWg">学生竞赛报道</a></p>
-<div class="leadership"><h3>校园经历</h3><p><strong>学生工作</strong> · 曾任班长、辅导员助理、校园文化部部长及吉林大学联想 IDEA 精英汇宣传部部长。</p><p class="details">报道 · <a href="https://mp.weixin.qq.com/s/-CR4iiOFx83Kbp5x8P1b0Q">辅导员助理专题</a></p><p><strong>校园荣誉</strong> · 入选星火燎原学生计划，多次获吉林大学学业奖学金，曾获校优秀学生干部、院优秀学生、优秀共青团员和优秀志愿者等荣誉。</p><h4>其他奖项</h4><ul class="awards"><li><time>2024</time><span>全国大学生数学竞赛三等奖</span></li><li><time>2024</time><span>吉林省虚拟现实竞赛二等奖；超图杯高校 GIS 大赛应用开发赛道优秀奖</span></li></ul></div>
-<div class="leadership hobbies" id="hobbies"><h3>爱好</h3><p>我喜欢打篮球，也参加过吉林大学的院系篮球赛。凯里·欧文（Kyrie Irving）是我最喜欢的球员。</p><p class="details">报道 · <a href="https://mp.weixin.qq.com/s/jBBe-aK7J_uYt_GGxvR-3g">院系篮球赛报道</a></p><p>我也喜欢唱歌，平时爱听 R&amp;B 和嘻哈音乐。</p><p>我很爱追剧，从《哥谭》《无耻之徒》《神探夏洛克》到《绝命毒师》都看过，喜剧里尤其喜欢《老友记》和《生活大爆炸》。</p><p>我也喜欢漫威的漫画和电影。小时候看《钢铁侠》，我一直记得<a href="https://www.youtube.com/watch?v=Mex-8bbIjEI&amp;t=62s">托尼伸手够不到反应堆，DUM-E 把它递过来</a>的那一幕。那大概就是我对 AI 和具身智能最早的憧憬。直到今天，我还是想给自己的书桌做一只这样的机械臂，哪怕先学会在我写代码时递杯水也好。</p><figure style="margin:1rem 0 0;max-width:520px"><img src="assets/dume-reactor.jpg" loading="lazy" alt="DUM-E 的夹爪拿着装有反应堆的玻璃盒，托尼伸手接住" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption class="details">《钢铁侠》（2008） · <a href="https://propstoreauction.com/lot-details/index/catalog/138/lot/28423">Propstore</a></figcaption></figure></div>
-</section>
-<footer class="site-footer">
-  <span>© 2026 白佳航 · 更新于 2026 年 12 月</span>
-  <div class="site-like" data-liked-label="谢谢你" data-error-label="点赞没存上，再试一下？" hidden>
-    <button type="button" class="like-button" aria-disabled="false">
-      <span class="like-heart" aria-hidden="true">♡</span>
-      <span class="like-label" aria-live="polite">留个赞</span>
-      <span class="like-count" hidden></span>
+  <div class="art">
+   <div class="core">
+    <svg class="scope" viewBox="-240 -240 480 480" fill="none" stroke="currentColor" aria-hidden="true">
+    <defs>
+      <path id="ticks" d="M0 -179v10 M0 -179v5" stroke-width="1.2"/>
+      <path id="cross" d="M0 -221v16M-4 -213H4" stroke-width="1.15"/>
+      <g id="node"><circle r="7" fill="var(--paper)" stroke-width="1.3"/><circle r="3" fill="currentColor" stroke="none"/></g>
+    </defs>
+    <circle r="214" stroke-width="1" opacity="0.36" stroke-dasharray="1 5"/><circle r="197" stroke-width="0.85" opacity="0.38" stroke-dasharray="none"/><circle r="181" stroke-width="0.75" opacity="0.25" stroke-dasharray="none"/><g opacity=".75"><use href="#cross" transform="rotate(0)"/><use href="#cross" transform="rotate(90)"/><use href="#cross" transform="rotate(180)"/><use href="#cross" transform="rotate(270)"/></g><circle r="176" stroke-width="6" opacity="0.46" stroke-dasharray="1 5.14"/><g opacity=".95">
+      <use href="#ticks" transform="rotate(0)"/>
+      <use href="#ticks" transform="rotate(15)"/>
+      <use href="#ticks" transform="rotate(30)"/>
+      <use href="#ticks" transform="rotate(45)"/>
+      <use href="#ticks" transform="rotate(60)"/>
+      <use href="#ticks" transform="rotate(75)"/>
+      <use href="#ticks" transform="rotate(90)"/>
+      <use href="#ticks" transform="rotate(105)"/>
+      <use href="#ticks" transform="rotate(120)"/>
+      <use href="#ticks" transform="rotate(135)"/>
+      <use href="#ticks" transform="rotate(150)"/>
+      <use href="#ticks" transform="rotate(165)"/>
+      <use href="#ticks" transform="rotate(180)"/>
+      <use href="#ticks" transform="rotate(195)"/>
+      <use href="#ticks" transform="rotate(210)"/>
+      <use href="#ticks" transform="rotate(225)"/>
+      <use href="#ticks" transform="rotate(240)"/>
+      <use href="#ticks" transform="rotate(255)"/>
+      <use href="#ticks" transform="rotate(270)"/>
+      <use href="#ticks" transform="rotate(285)"/>
+      <use href="#ticks" transform="rotate(300)"/>
+      <use href="#ticks" transform="rotate(315)"/>
+      <use href="#ticks" transform="rotate(330)"/>
+      <use href="#ticks" transform="rotate(345)"/></g><circle r="158" stroke-width="1" opacity="0.6" stroke-dasharray="none"/><circle r="151" stroke-width="0.8" opacity="0.32" stroke-dasharray="none"/><circle r="140" stroke-width="1.3" opacity="0.78" stroke-dasharray="none"/><g class="optics" stroke="currentColor" opacity=".78">
+      <circle r="201" stroke-dasharray="1 10.28" stroke-width="4.5" opacity=".55"/>
+      <circle r="206" stroke-width="1" stroke-dasharray="42 6 2 6 92 175.58" opacity=".54"/>
+      <circle r="165" stroke-width="5" stroke-dasharray="28 3 5 3 5 3 5 120.79" opacity=".48" transform="rotate(-28)"/>
+     </g><g class="rim"><circle r="216" stroke="none"/><path stroke-width="1.35" opacity="0.8" d="M187.74 9.84A188 188 0 0 1 155.86 105.13"/><path stroke-width="3.7" opacity="0.87" d="M187.74 9.84A188 188 0 0 1 185.69 29.41"/><path stroke-width="1.35" opacity="0.8" d="M70.43 174.31A188 188 0 0 1 -73.46 173.05"/><path stroke-width="3.7" opacity="0.87" d="M70.43 174.31A188 188 0 0 1 51.82 180.72"/><path stroke-width="1.35" opacity="0.8" d="M-107.83 154.00A188 188 0 0 1 -168.97 82.41"/><path stroke-width="3.7" opacity="0.87" d="M-107.83 154.00A188 188 0 0 1 -123.34 141.89"/><path stroke-width="1.35" opacity="0.8" d="M-187.74 -9.84A188 188 0 0 1 -99.62 -159.43"/><path stroke-width="3.7" opacity="0.87" d="M-187.74 -9.84A188 188 0 0 1 -185.69 -29.41"/><path stroke-width="1.35" opacity="0.8" d="M-54.97 -179.79A188 188 0 0 1 32.65 -185.14"/><path stroke-width="3.7" opacity="0.87" d="M-54.97 -179.79A188 188 0 0 1 -35.87 -184.55"/><path stroke-width="1.35" opacity="0.8" d="M110.50 -152.10A188 188 0 0 1 182.42 -45.48"/><path stroke-width="3.7" opacity="0.87" d="M110.50 -152.10A188 188 0 0 1 125.80 -139.71"/><path stroke-width="4" opacity="0.86" d="M-36.29 -145.54A150 150 0 0 1 65.76 -134.82"/><path stroke-width="4" opacity="0.45" d="M69.03 -133.17A150 150 0 0 1 83.88 -124.36"/><path stroke-width="2" opacity="0.42" d="M90.27 -119.80A150 150 0 0 1 139.08 -56.19"/><path stroke-width="3" opacity="0.74" d="M148.15 -23.47A150 150 0 0 1 148.88 -18.28"/><path stroke-width="3" opacity="0.74" d="M149.43 -13.07A150 150 0 0 1 149.79 -7.85"/><path stroke-width="3" opacity="0.74" d="M149.98 -2.62A150 150 0 0 1 149.98 2.62"/><path stroke-width="3" opacity="0.74" d="M149.79 7.85A150 150 0 0 1 149.43 13.07"/><path stroke-width="1.6" opacity="0.35" d="M13.94 -159.39A160 160 0 0 1 127.78 -96.29"/><path stroke-width="4" opacity="0.86" d="M144.19 41.35A150 150 0 0 1 83.88 124.36"/><path stroke-width="4" opacity="0.45" d="M80.82 126.37A150 150 0 0 1 65.76 134.82"/><path stroke-width="2" opacity="0.42" d="M58.61 138.08A150 150 0 0 1 -20.88 148.54"/><path stroke-width="3" opacity="0.74" d="M-53.76 140.04A150 150 0 0 1 -58.61 138.08"/><path stroke-width="3" opacity="0.74" d="M-63.39 135.95A150 150 0 0 1 -68.10 133.65"/><path stroke-width="3" opacity="0.74" d="M-72.72 131.19A150 150 0 0 1 -77.26 128.58"/><path stroke-width="3" opacity="0.74" d="M-81.70 125.80A150 150 0 0 1 -86.04 122.87"/><path stroke-width="1.6" opacity="0.35" d="M131.06 91.77A160 160 0 0 1 19.50 158.81"/><path stroke-width="4" opacity="0.86" d="M-107.90 104.20A150 150 0 0 1 -149.63 10.46"/><path stroke-width="4" opacity="0.45" d="M-149.85 6.80A150 150 0 0 1 -149.63 -10.46"/><path stroke-width="2" opacity="0.42" d="M-148.88 -18.28A150 150 0 0 1 -118.20 -92.35"/><path stroke-width="3" opacity="0.74" d="M-94.40 -116.57A150 150 0 0 1 -90.27 -119.80"/><path stroke-width="3" opacity="0.74" d="M-86.04 -122.87A150 150 0 0 1 -81.70 -125.80"/><path stroke-width="3" opacity="0.74" d="M-77.26 -128.58A150 150 0 0 1 -72.72 -131.19"/><path stroke-width="3" opacity="0.74" d="M-68.10 -133.65A150 150 0 0 1 -63.39 -135.95"/><path stroke-width="1.6" opacity="0.35" d="M-145.01 67.62A160 160 0 0 1 -147.28 -62.52"/><g transform="rotate(-42)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g><g transform="rotate(61)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g><g transform="rotate(157)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g><g transform="rotate(252)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g></g><path transform="rotate(0)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/><path transform="rotate(90)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/><path transform="rotate(180)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/><path transform="rotate(270)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/></svg>
+    <img class="portrait" width="480" height="480" fetchpriority="high" src="assets/portrait-mountains.jpg" alt="山谷中的白佳航">
+    <button class="ignite" type="button" hidden aria-label="点亮粒子山谷" title="点亮粒子山谷">
+     <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor">
+      <circle r="17.5" stroke-width="1" opacity=".65" stroke-dasharray="33 3.65" transform="rotate(-25)"/>
+      <circle r="14.3" stroke-width="3.3" stroke-dasharray="5.2 2.29" transform="rotate(5)"/>
+      <path d="M-8 -4.7H8L0 9.1Z" stroke-width="1.6" stroke-linejoin="round" fill="currentColor"/>
+     </svg>
     </button>
-    <span class="like-status" role="status"></span>
+   </div>
   </div>
-</footer>
+ </div>
+</section>
+<div class="wrap body-wrap">
+<section class="part papers" id="ongoing"><div class="section-head"><h2><span class="number" aria-hidden="true">01</span>精选论文</h2><nav class="nodes" aria-label="按研究方向查看论文">
+    <a href="#s2mem" aria-current="location">记忆</a><i></i><a href="#evotac">触觉</a><i></i><a href="#sight">学习</a></nav></div>
+  <article id="s2mem" class="paper featured">
+    <div class="demo">
+      <video playsinline controls preload="none" aria-label="S²Mem · 按键实验" poster="assets/case-ours-workspace.jpg" src="assets/s2mem-buttons.mp4?v=4"></video>
+      <!-- Demo source: https://jiahangbai.github.io/S2Mem/ -->
+      <button type="button" hidden aria-label="播放 S²Mem · 按键实验"><span class="play"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg></span><span>按键实验</span></button>
+     </div>
+    <div class="summary">
+      <div class="credit"><span>独立一作</span> 审稿中</div>
+      <h3 lang="en"><a href="https://jiahangbai.github.io/S2Mem/"><strong>S²Mem</strong>: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models</a></h3>
+      <p>一个线索只出现了几帧，机器人能在很久之后用它来决定下一步动作吗？</p>
+      <ul class="results" aria-label="平均成功率">
+<li style="--rate:96.3%"><b>96.3%</b>RoboTwin-MeM</li>
+<li style="--rate:85.3%"><b>85.3%</b>RMBench</li>
+<li style="--rate:80.9%"><b>80.9%</b>真机平均</li></ul>
+      <div class="resources"><a href="https://arxiv.org/abs/2612.06133">arXiv<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://jiahangbai.github.io/S2Mem/">项目主页<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+        <button aria-expanded="false" aria-controls="method-s2mem" aria-label="S²Mem 详情" hidden>详情<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div id="method-s2mem" class="method">
+      <div>
+<p class="details"><strong>Jiahang Bai</strong><sup>1,2</sup>, Leyang Wang<sup>2,3</sup>, Zixuan Huang<sup>2,4</sup>, Wenxuan Guo<sup>2,5</sup>, Xutao Sun<sup>1</sup>, Kaixi Ying<sup>1</sup>, Xiaowen Qin<sup>1</sup>, Ze Chen<sup>2</sup>, Erjin Zhou<sup>2</sup>, Yixing Gao<sup>1</sup></p>
+<p class="details">¹ 吉林大学 · ² Dexmal · ³ 中国科学技术大学 · ⁴ 香港城市大学 · ⁵ 清华大学</p>
+<p class="paper-description">长程操作的关键线索往往只出现片刻，而多数示范动作只需当前画面，模型很少获得必须利用历史的监督信号。帧移出短时窗口时，S²Mem 根据该帧之后的本体运动决定是否将其写入长时记忆，再用事件对齐的掩蔽预测训练记忆查询恢复冻结的 DINOv2 特征。动作训练时冻结预训练 VLM 主干，用 LoRA 适配语言模型以减小表征漂移。</p><dl class="paper-metrics">
+<div><dt>RoboTwin-MeM</dt><dd><strong>96.3%</strong><span>较 EventVLA 高 21.1 个百分点</span></dd></div>
+<div><dt>RMBench</dt><dd><strong>85.3%</strong><span>较 EventVLA 高 17.5 个百分点</span></dd></div>
+<div><dt>真机平均 · 两种机型、七种设置</dt><dd><strong>80.9%</strong><span>较最强基线高 41.4 个百分点</span></dd></div>
+</dl></div>
+      <a class="diagram" href="assets/s2mem-architecture-2026.png" target="_blank" rel="noopener"><img alt="S²Mem architecture" class="paper-architecture" loading="lazy" src="assets/s2mem-architecture-2026.png"/><svg class="ico i-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-6 6M10 20H4v-6m1 5 6-6"/></svg></a>
+    </div>
+  </article>
+  <article id="evotac" class="paper also">
+    <div class="demo">
+      <video playsinline controls preload="none" aria-label="EvoTac-VLA · 抓取薄片" poster="assets/evotac-grasp.jpg" src="assets/evotac-grasp.mp4"></video>
+      <!-- Demo source: https://diopwang.github.io/EvoTac-VLA/assets/demos/real-world/grasp-chip/trial-3.mp4?v=70 -->
+      <button type="button" hidden aria-label="播放 EvoTac-VLA · 抓取薄片"><span class="play"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg></span><span>抓取薄片</span></button>
+     </div>
+    <div class="summary">
+      <div class="credit"><span>共同作者</span> 审稿中</div>
+      <h3 lang="en"><a href="https://diopwang.github.io/EvoTac-VLA/"><strong>EvoTac-VLA</strong>: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation</a></h3>
+      <p>EvoTac-VLA 根据最近的触觉变化，预测机器人执行下一步动作时，手与物体的接触会怎样改变。</p>
+      
+      <div class="resources"><a href="https://arxiv.org/abs/2612.09116">arXiv<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://diopwang.github.io/EvoTac-VLA/">项目主页<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+        <button aria-expanded="false" aria-controls="method-evotac" aria-label="EvoTac-VLA 详情" hidden>详情<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div id="method-evotac" class="method">
+      <div class="study">
+        <h4>摘要</h4>
+        <p class="paper-description">夹爪正在收紧还是松开？只看某一时刻的触觉读数，两种状态可能很相似。EvoTac-VLA 用三维接触力及其变化作为训练信号，让模型从一小段触觉历史中辨别接触变化的趋势。模型生成动作时，还会预测接下来可能看到的画面和感受到的接触变化，在下一次传感器反馈到来前就用这些预测指导动作。</p>
+        <h5>平均成功率及相对 FTP-1 增加的百分点</h5>
+        <dl class="paper-metrics"><div><dt>UniVTAC</dt><dd><strong>83.50%</strong><span>+16.83 个百分点</span></dd></div><div><dt>OpenViTac</dt><dd><strong>70.16%</strong><span>+9.50 个百分点</span></dd></div><div><dt>5 项真机任务</dt><dd><strong>77.3%</strong><span>+25.3 个百分点</span></dd></div></dl>
+        <p class="affiliations">中国科学技术大学 · 北京理工大学 · Dexmal · 汕头大学</p>
+      </div>
+      <a class="diagram" href="assets/evotac-architecture.png" target="_blank" rel="noopener"><img alt="EvoTac-VLA architecture" class="coauthor-architecture" loading="lazy" src="assets/evotac-architecture.png"/><svg class="ico i-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-6 6M10 20H4v-6m1 5 6-6"/></svg></a>
+    </div>
+  </article>
+  <article id="sight" class="paper also">
+    <div class="demo">
+      <video playsinline controls preload="none" aria-label="Sight-RLT · 充电器插接" poster="assets/sight-charger.webp" src="assets/sight-charger.mp4"></video>
+      <!-- Demo source: https://thesleepypig.github.io/Sight-RLT-web/assets/videos/hero/charger.mp4 -->
+      <button type="button" hidden aria-label="播放 Sight-RLT · 充电器插接"><span class="play"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg></span><span>充电器插接</span></button>
+     </div>
+    <div class="summary">
+      <div class="credit"><span>共同作者</span> 审稿中</div>
+      <h3 lang="en"><a href="https://thesleepypig.github.io/Sight-RLT-web/"><strong>Sight-RLT</strong>: Control-Oriented RL Tokens from Vision-Language-Action Models</a></h3>
+      <p>Sight-RLT 保持预训练 VLA 模型的参数不变，让机器人通过在线强化学习改进插接充电器等精细动作。</p>
+      
+      <div class="resources"><a href="https://arxiv.org/abs/2612.07033">arXiv<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://thesleepypig.github.io/Sight-RLT-web/">项目主页<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://github.com/theSleepyPig/Sight-RLT">Code<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+        <button aria-expanded="false" aria-controls="method-sight" aria-label="Sight-RLT 详情" hidden>详情<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div id="method-sight" class="method">
+      <div class="study">
+        <h4>摘要</h4>
+        <p class="paper-description">插接充电器时，插头与插口之间的一点偏差就可能决定成败。对整幅画面的特征取平均，容易丢失这类局部线索。Sight-RLT 从冻结的 VLA 模型中提取两类信息。Hidden pooling 保留各特征通道的平均响应，Action-Q 则从示范动作中学习该关注哪些局部细节。策略网络和价值网络各自结合当前控制状态处理这两路信息，再将它们融合，用于在线强化学习。</p>
+        <h5>ManiSkill-Fine 上相对 RLT 的提升幅度</h5>
+        <dl class="paper-metrics"><div><dt>已见初始状态</dt><dd><strong>+22.3%</strong></dd></div><div><dt>未见初始状态</dt><dd><strong>+26.7%</strong></dd></div></dl>
+        <p class="affiliations">香港城市大学 · 悉尼大学 · Dexmal</p>
+      </div>
+      <a class="diagram" href="assets/sight-rlt-architecture.png" target="_blank" rel="noopener"><img alt="Sight-RLT architecture" class="coauthor-architecture" loading="lazy" src="assets/sight-rlt-architecture.png"/><svg class="ico i-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-6 6M10 20H4v-6m1 5 6-6"/></svg></a>
+    </div>
+  </article></section>
+
+<section class="part" id="research">
+<div class="section-head"><h2><span class="number" aria-hidden="true">02</span>研究兴趣</h2></div>
+<div class="questions">
+  <details class="interest">
+    <summary>
+      <svg class="ico i-action" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20c6-2 4-16 11-16h6m-4-3 4 3-4 3M3 18c7-15 11 8 18-4"/><circle cx="20" cy="14" r="2"/></svg>
+      <h3>视觉、语言与动作的原生对齐</h3>
+      <span class="interest-toggle">详情<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </summary>
+    <div class="interest-copy">
+      <p class="question">拿起一个纸杯时，机器人怎样才能理解「轻轻」？</p>
+      <p>手指慢慢合拢，机器人看见纸杯边缘弯曲，也感受到指尖的阻力。我想让机器人从一开始就学习视觉、语言与动作的共同表征。这样，每一次试探都能帮助它理解物体的性质，也让「轻轻」这样的词有了具体的物理含义。</p>
+    </div>
+  </details>
+  <details class="interest">
+    <summary>
+      <svg class="ico i-memory" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>
+      <h3>持续学习与终身学习</h3>
+      <span class="interest-toggle">详情<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </summary>
+    <div class="interest-copy">
+      <p class="question">纸杯滑落了，机器人下次该怎么改？</p>
+      <p>我关心机器人如何从上下文中学习。看过一次示范，或是经历一次失败，它能否马上调整抓法？学会许多新技能后，它还记得这次教训吗？我也想探索递归式自我改进（RSI），让机器人从失败中找到薄弱环节，再为自己设计更有效的练习。</p>
+    </div>
+  </details>
+  <details class="interest">
+    <summary>
+      <svg class="ico i-hand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14V6a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v7a6.5 6.5 0 0 1-6.5 6.5H12a7 7 0 0 1-5.6-2.8l-3.9-5.2c-1.1-1.7 1.1-3.6 2.6-2.1Z"/></svg>
+      <h3>灵巧操作与人机交互</h3>
+      <span class="interest-toggle">详情<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </summary>
+    <div class="interest-copy">
+      <p class="question">什么时候该递出杯子，什么时候该松手？</p>
+      <p>我常想起 <a href="#origin">DUM-E 把反应堆递给 Tony 的那一幕</a>。机器人能否主动换个角度，看清人伸手想拿什么，在不确定时开口询问？我也想让灵巧手通过指尖的触觉变化，判断对方是否已经接稳。</p>
+    </div>
+  </details>
+</div>
+<details id="bio">
+<summary>我与机器人的故事<svg class="ico i-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
+<div class="biography">
+<p class="bio-lead">怎样让一个机器人在与人相处的漫长岁月里，始终能学到新本领？</p>
+<div class="bio-body">
+<p>我希望机器人能让更多人独立地过自己想要的生活。想象一下，你在家里教它做一顿早餐。它能记住你的习惯，看出什么时候该搭把手吗？搬到一间陌生的厨房，这些经验还能派上用场吗？我想让机器人把今天学到的本领带到明天的新任务中，让这种学习持续许多年。</p>
+<p>这份好奇始于小时候看<a href="#origin">《钢铁侠》</a>时的一个镜头，也促使我转入吉林大学人工智能学院。从让加速进化 T1 在足球场上跑位和射门，到教 Baxter 用双臂叠衣服，我反复思考一个问题。如果上一次没做好，机器人怎样才能自己发现问题，下一次换个办法？</p>
+<p>大二时，我加入 <a href="https://www.dexmal.com/">Dexmal</a> 实习，参与 Dexbotic 开发与模型集成，调研 VLA 预训练数据，并设计具身推理任务。在追查训练损失突变的原因、逐帧复盘真机失败案例的过程中，我学会了把一个宽泛的研究问题变成可以验证的实验。</p>
+<p>我从三个问题开始探索这个长期目标。机器人该记住什么？指尖能感知什么？它又能怎样从行动的结果中不断进步？围绕这三个问题，我以独立一作完成了 <a href="#s2mem">S²Mem</a>，并参与了 <a href="#evotac">EvoTac-VLA</a> 和 <a href="#sight">Sight-RLT</a>。</p>
+</div>
+</div></details>
+</section>
+<section class="patent" id="patents"><span>专利申请</span><div>
+<h3>具身智能设备控制方法</h3>
+<p>发明人 · 中国发明专利申请已提交</p></div></section>
+<section class="part" id="experience"><div class="section-head"><h2><span class="number" aria-hidden="true">03</span>科研经历</h2></div>
+        <article class="entry" id="dexmal">
+<img alt="Dexmal 标识" class="logo" loading="lazy" src="assets/dexmal.png"/>
+<div>
+<div class="entry-head">
+<h3><a href="https://www.dexmal.com/">Dexmal</a></h3><span class="date">2026.01 – 至今</span></div>
+<p>具身智能算法实习生</p>
+<p class="details">导师：<a href="https://openreview.net/profile?id=~Ze_Chen8">陈泽</a></p>
+<dl class="work-tags">
+  <dt>参与</dt>
+  <dd>
+    <a href="https://github.com/dexmal/dexbotic">Dexbotic</a>
+    <a href="https://github.com/dexmal/opendm">DM05 / OpenDM</a>
+    <a href="https://github.com/dexmal/opendm#news">DM05 Memory</a>
+  </dd>
+  <dt>研究产出</dt>
+  <dd>
+    <a href="#s2mem">S²Mem <span>· 独立一作</span></a>
+    <a href="#evotac">EvoTac-VLA</a>
+    <a href="#sight">Sight-RLT</a>
+  </dd>
+</dl>
+<details>
+<summary>实习时间线<svg aria-hidden="true" class="ico i-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"></path></svg></summary>
+<ul class="details internship-timeline">
+<li><strong>2026.01 – 2026.02 · Dexbotic 开发与 π₀ 采样蒸馏</strong> 在 <a href="https://github.com/dexmal/dexbotic">Dexbotic</a>（3.2k stars）中测试模型集成并补充开源模型支持，探索通过去噪步数蒸馏加快动作生成。</li>
+<li><strong>2026.03 – 2026.05 · DM05 具身推理预训练</strong> 为 DM05（<a href="https://github.com/dexmal/opendm">OpenDM</a>，2.7k stars）设计具身思维链（ECoT）任务与监督信号，覆盖空间定位、任务进度判断与分层规划，并梳理候选训练数据。</li>
+<li><strong>2026.06 – 2026.07 · VLA 时序上下文建模</strong> 探索 DM05 Memory 如何筛选和读取历史观测。团队后续的 DM05-MEM 系统于 2026 年 8 月<a href="https://github.com/dexmal/opendm#news">登顶 RoboDojo-Sim</a>。</li>
+<li><strong>2026.08 – 至今 · 算法预研</strong> 独立负责记忆课题，以独立一作完成 S²Mem，并作为共同作者参与触觉 VLA 与在线强化学习研究。三篇工作均在审稿中，相关方法在 RoboTwin-MeM、RMBench、UniVTAC 和 ManiSkill-Fine 上优于所比较的基线。在 DOS-W1、Mobile ALOHA、RealMan 和 ARX 上开展真机评测，并参与百卡级 GPU 分布式训练。</li>
+</ul></details></div>
+</article>
+<article class="entry">
+<img alt="港科大（广州）标识" class="logo intern-logo" loading="lazy" src="assets/hkust-gz.png"/>
+<div><div class="entry-head">
+<h3><a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a></h3><span class="date">2026 年 7–8 月</span></div>
+<p>科研实习生（远程）</p>
+<p class="details">导师：<a href="https://kolakivy.github.io/">梁棋炜</a>、许人镜。搭建世界动作模型的多任务强化学习原型，探索用策略采样的轨迹监督前向和逆向动力学模型，并将学到的视觉与动作表征用于策略更新。</p></div>
+</article>
+<article class="entry">
+<img alt="吉林大学人工智能学院" class="logo intern-logo" loading="lazy" src="assets/jlu-ai.png"/>
+<div><div class="entry-head">
+<h3><a href="https://www.jlu.edu.cn/">吉林大学人形机器人与视觉实验室</a></h3><span class="date">2025 年 12 月至今</span></div>
+<p>科研实习生</p>
+<p class="details">导师：<a href="https://sai.jlu.edu.cn/info/1094/3451.htm">高一星</a>。复现 OpenVLA 和 π₀.₅，针对叠衣任务进行真机策略微调，并探索失败后的重试能力。</p>
+<p class="details">在 Baxter、睿尔曼和逐际动力 TRON 2 上开展真机实验，并开发 <a href="https://github.com/JiahangBai/AdaChunkWAM">AdaChunkWAM</a>，根据预测的场景变化调整 FastWAM 的动作块长度与重规划间隔。</p></div>
+</article>
+<article class="entry">
+<img alt="中国科学院标识" class="logo intern-logo" loading="lazy" src="assets/cas-icon.png"/>
+<div><div class="entry-head">
+<h3><a href="https://zxsq.ucas.ac.cn/login/index/ti">中国科学院大学生创新实践训练计划（科创计划）</a></h3><span class="date">2024 年 12 月–2025 年 6 月</span></div>
+<p>科研实习生（远程）</p>
+<p class="details">导师：王江浩（中国科学院地理科学与资源研究所）。为社交媒体文本设计 LLM 标注流程，迭代情绪与抑郁相关文本的分类提示词，并探索用生成的标签微调 BERT。</p></div>
+</article></section>
+<section class="part" id="open-source"><div class="section-head"><h2><span class="number" aria-hidden="true">04</span>开源贡献</h2><span class="total">参与项目合计 6k+ stars</span></div>
+        <article class="research"><div class="open-source-heading">
+<h3>EventVLA <small class="details">· CoRL 2026</small></h3><a aria-label="EventVLA GitHub repository, 86 stars" class="repo-stars" href="https://github.com/Sage-PhysicalAI/EventVLA"><span aria-hidden="true">★</span> 86 <span aria-hidden="true"> ↗</span></a></div>
+<p class="details">修复 RoboTwin-MeM 训练中的轨迹连续性问题，使同一轨迹在连续批次中保持固定采样槽位，并通过 6 项单元测试和 100 组随机配置验证</p>
+<p class="open-source-pr"><a href="https://github.com/Sage-PhysicalAI/EventVLA/pull/8">已合并 PR #8</a></p></article>
+<article class="research"><div class="open-source-heading">
+<h3>DM05 / OpenDM</h3><a aria-label="DM05 / OpenDM GitHub repository, 2.7k stars" class="repo-stars" href="https://github.com/dexmal/opendm"><span aria-hidden="true">★</span> 2.7k <span aria-hidden="true"> ↗</span></a></div>
+<p class="details">在 Dexmal 内部 DM05 记忆分支开展实验与测试，评估带记忆策略的长程操作表现</p></article>
+<article class="research"><div class="open-source-heading">
+<h3>Dexbotic</h3><a aria-label="Dexbotic GitHub repository, 3.2k stars" class="repo-stars" href="https://github.com/dexmal/dexbotic"><span aria-hidden="true">★</span> 3.2k <span aria-hidden="true"> ↗</span></a></div>
+<p class="details">在 Dexmal 内部 VLA 工具库中测试模型集成，并补充开源模型支持</p>
+</article>
+</section>
+<section class="part" id="education"><div class="section-head"><h2><span class="number" aria-hidden="true">05</span>教育经历</h2></div>
+        <article class="entry">
+<img alt="吉林大学校徽" class="logo education-logo" loading="lazy" src="assets/jlu-seal.png"/>
+<div>
+<h3><a href="https://www.jlu.edu.cn/">吉林大学</a></h3>
+<div class="entry-head">
+<p>人工智能专业本科</p>
+<p class="date">2024 年至今</p></div>
+<p class="details"><a href="https://sai.jlu.edu.cn/">人工智能学院 · 综合 GPA 3.73/4.00</a></p>
+<div class="entry-head">
+<p>地理信息科学专业本科</p>
+<p class="date">2023–2024 年</p></div>
+</div>
+</article></section>
+<section class="part" id="personal"><div id='honors'><div class="section-head"><h2><span class="number" aria-hidden="true">06</span>竞赛与校园经历</h2></div>
+        <article class="award-feature"><div class="award-year">2026</div><div><a class="award-certificate" href="assets/robocup-2026-public.webp" rel="noopener" target="_blank"><img alt="查看 RoboCup 中国赛二等奖证书" loading="lazy" src="assets/robocup-2026-public.webp"/></a><div class="award-label">全国机器人竞赛</div>
+<h3><a href="https://www.caa.org.cn/article/191/6195.html">RoboCup 中国赛 · 类人足球（Large 组）</a></h3>
+<p class="award-result"><a href="assets/robocup-2026-public.webp">全国二等奖</a> <span class="award-divider">/</span> 全国前八</p>
+<p class="lead-role">队长</p>
+<p class="details">设计并开发核心算法，实现机器人站位和回场逻辑，根据真机实验反馈优化移动速度和射门表现。组织队员训练与分工，并负责与赛事方沟通。</p></div></article>
+<article class="award-feature"><div class="award-year">2025</div><div><a class="award-certificate" href="assets/mcm-finalist-2025-public.webp" rel="noopener" target="_blank"><img alt="查看美赛 Finalist 证书" loading="lazy" src="assets/mcm-finalist-2025-public.webp"/></a><div class="award-label">美国大学生数学建模竞赛</div>
+<h3>美赛 · Finalist（F 奖）</h3>
+<p class="award-result"><a href="https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/2025_MCM_Problem_C_Results.pdf#page=14">吉林大学 C 题唯一 Finalist（F 奖）· MCM 全球前 2%</a></p>
+<p class="lead-role">队长</p>
+<p class="details">带队完成 2025 年美赛 C 题的问题拆解和模型定义，设计并实现核心算法。主要负责预测奥运金牌数和估计「名教练效应」两项任务，并使用 LSTM 等方法进行奖牌预测。</p></div></article>
+<p class="details">报道 · <a href="https://mp.weixin.qq.com/s/TONbN0jL97cidkeUOd3OWg">学生竞赛报道</a></p>
+<div class="leadership">
+<h3>校园经历</h3>
+<p><strong>学生工作</strong> · 曾任班长、辅导员助理、校园文化部部长及吉林大学联想 IDEA 精英汇宣传部部长。</p>
+<p class="details">报道 · <a href="https://mp.weixin.qq.com/s/-CR4iiOFx83Kbp5x8P1b0Q">辅导员助理专题</a></p>
+<p><strong>校园荣誉</strong> · 入选星火燎原学生计划，多次获吉林大学学业奖学金，曾获校优秀学生干部、院优秀学生、优秀共青团员和优秀志愿者等荣誉。</p>
+<h4>其他奖项</h4>
+<ul class="awards">
+<li><time>2024</time><span>全国大学生数学竞赛三等奖</span></li>
+<li><time>2024</time><span>吉林省虚拟现实竞赛二等奖；超图杯高校 GIS 大赛应用开发赛道优秀奖</span></li></ul></div></div></section>
+<section class="part" id="hobbies"><div class="section-head"><h2><span class="number" aria-hidden="true">07</span>科研之外</h2></div><div>
+<p>我喜欢打篮球，也参加过吉林大学的院系篮球赛。凯里·欧文（Kyrie Irving）是我最喜欢的球员。</p>
+<p class="details">报道 · <a href="https://mp.weixin.qq.com/s/jBBe-aK7J_uYt_GGxvR-3g">院系篮球赛报道</a></p>
+<p>我也喜欢唱歌，平时爱听 R&amp;B 和嘻哈音乐。</p>
+<p>我很爱追剧，从《哥谭》《无耻之徒》《神探夏洛克》到《绝命毒师》都看过，喜剧里尤其喜欢《老友记》和《生活大爆炸》。</p></div></section>
+</div>
+
+<section id="origin" aria-labelledby="origin-title">
+ <div class="wrap">
+  <div class="section-head">
+   <h2 id="origin-title"><span class="number" aria-hidden="true">08</span>故事的起点</h2>
+   <span class="film-note">DUM-E &nbsp;/&nbsp; 2008</span>
+  </div>
+  <div class="story">
+    <figure class="story-frame">
+      <a class="still" href="https://www.youtube.com/watch?v=Mex-8bbIjEI&amp;t=62s" target="_blank" rel="noopener" aria-label="在 YouTube 观看 DUM-E 片段">
+       <img loading="lazy" width="1800" height="1012" src="assets/dume-reactor.jpg" alt="DUM-E 把装有反应堆的玻璃盒递给托尼">
+      </a>
+      <figcaption>
+       <span>《钢铁侠》（2008） · <a href="https://propstoreauction.com/lot-details/index/catalog/138/lot/28423">Propstore ↗</a></span>
+       <a class="watch" href="https://www.youtube.com/watch?v=Mex-8bbIjEI&amp;t=62s" target="_blank" rel="noopener"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg>观看片段<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+      </figcaption>
+    </figure>
+    <div class="story-copy">
+      <p class="moment">托尼伸手够不到反应堆。<em>DUM-E 把它递了过来。</em></p>
+      <p>我喜欢漫威的漫画和电影。小时候看《钢铁侠》，最让我难忘的是这个小小的动作。那大概就是我对 AI 和具身智能最早的憧憬。</p>
+      <p>直到今天，我还是想给自己的书桌做一只这样的机械臂，哪怕先学会在我写代码时递杯水也好。</p>
+    </div>
+  </div>
+  <div class="desk">
+  <button type="button" class="handoff" aria-label="让机械臂递杯水">
+    <span class="request">能帮我递杯水吗？<svg class="ico i-next" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+    <svg class="desk-arm" viewBox="0 0 254 130" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <defs>
+       <g id="bearing"><circle r="9" fill="var(--joint)"/><circle r="4.3"/><path d="M-1 0h2"/></g>
+       <g id="beam"><path fill="var(--shell)" d="M2-9 64-6V6L2 9Z"/><path d="M12-4 51-3 M13 4l28-1" opacity=".55"/></g>
+      </defs>
+      <path opacity=".45" d="M9 116H238m4 0h4M80 121h93m-120 0h20"/>
+      <path d="M178 116v-6h48v6M182 110l7-15h26l7 15M191 110h22M190 95l4-9h16l4 9" fill="var(--shell)"/>
+      <g class="upper" transform="translate(202 86) rotate(-92)"><use href="#beam"/><use href="#bearing"/></g>
+      <g class="lower" transform="translate(200 22) rotate(155)"><use href="#beam"/><use href="#bearing"/></g>
+      <g class="wrist" transform="translate(142 49)">
+        <use href="#bearing"/><path d="M-6 7v9H6V7M0 16v8m-12 10-3-8 5-4h20l5 4-3 8" fill="var(--joint)"/>
+        <path d="M-12 29h24l-3 26q-9 3-18 0Z" fill="var(--joint)"/>
+        <path fill="var(--water)" stroke="none" d="M-9 39q5-3 10-1t8 0L7.5 53q-7 2-15 0Z"/>
+        <path d="M-15 31v5h4m26-5v5h-4M-6 42l.8 6" stroke="var(--green)"/>
+      </g>
+      <g class="spark" stroke="var(--arc)"><path d="M49 39v10m-5-5h10m-16 9v6m-3-3h6M86 36v8m-4-4h8"/></g>
+    </svg>
+    <span class="reply" role="status"></span>
+  </button>
+  </div>
+ </div>
+</section>
 </main>
-<script>
-const languageSwitch = document.querySelector('.language-switch');
-languageSwitch.addEventListener('click', () => {
-  languageSwitch.hash = window.location.hash;
-});
-</script>
-<script src="site-like.js" defer></script>
-</body></html>
+<footer>
+ <div class="wrap">
+  <small>© 2026 白佳航</small>
+  <div class="address"><a href="mailto:baijh2323@mails.jlu.edu.cn">baijh2323@mails.jlu.edu.cn</a>
+  <button class="copy" aria-label="复制邮箱" hidden><svg class="ico i-copy" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><svg class="ico i-check" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button><span role="status"></span></div>
+  <div class="site-like" data-error-label="点赞没存上，再试一下？" data-liked-label="谢谢你" hidden="">
+<button aria-disabled="false" class="like-button" type="button">
+<span aria-hidden="true" class="like-heart">♡</span>
+<span aria-live="polite" class="like-label">留个赞</span>
+<span class="like-count" hidden=""></span>
+</button>
+<span class="like-status" role="status"></span>
+</div>
+  <a class="back" href="#about" aria-label="返回顶部"><svg class="ico i-up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+ </div>
+</footer>
+</body>
+</html>

@@ -1,132 +1,420 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jiahang Bai | Jilin University</title>
-<meta name="description" content="Jiahang Bai, undergraduate at Jilin University. Research in embodied AI, robot learning and memory in vision-language-action models.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiahang Bai · Embodied AI · Jilin University</title>
+<meta content="Jiahang Bai, undergraduate at Jilin University. Research in embodied AI, robot learning and memory in vision-language-action models." name="description"/>
 <link rel="canonical" href="https://jiahangbai.github.io/">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="site.css?v=interests-columns">
-
+<link rel="alternate" hreflang="en" href="https://jiahangbai.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://jiahangbai.github.io/zh.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>try { if(localStorage.getItem("homepage-theme")==="dark") document.documentElement.dataset.theme="dark" } catch {}</script>
+<link rel="stylesheet" href="reach.css?v=7">
+<script defer src="reach.js?v=7"></script>
+<script defer src="site-like.js"></script>
 </head>
 <body>
-<nav aria-label="Main navigation"><div class="wrap"><a class="name" href="#about">Jiahang Bai</a><a href="#research">Interests</a><a href="#ongoing">Papers</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#honors">Competitions &amp; Awards</a><a class="language-switch" href="zh.html" hreflang="zh-CN" lang="zh-CN">简体中文</a><button hidden type="button" class="theme-switch" data-dark="Dark mode" data-light="Light mode"></button></div></nav>
-<main class="wrap">
-<header id="about"><div class="intro-name"><h1>Jiahang Bai <span lang="zh">白佳航</span></h1><p class="role">Undergraduate · School of Artificial Intelligence<br>Jilin University</p></div><div class="photo"><img class="portrait" src="assets/portrait-mountains.jpg" alt="Jiahang Bai in a mountain valley" width="190" height="190"></div><div class="links"><a href="mailto:baijh2323@mails.jlu.edu.cn">Email</a><a href="https://github.com/JiahangBai">GitHub</a><a href="https://scholar.google.com/citations?user=Y4nSx00AAAAJ">Google Scholar</a><a href="assets/Jiahang_Bai_Research_CV.pdf?v=scholar-20261206" target="_blank" rel="noopener">CV(Nov,2027)</a><a href="https://xhslink.cn/o/AUrNLGoAuPa" target="_blank" rel="noopener">Xiaohongshu · 北极狐</a><a href="https://x.com/arcticfoxJa" target="_blank" rel="noopener">X</a><a href="#s2mem">Featured Work</a></div><div class="intro-story"><p>Ever since I watched <em>Iron Man</em> as a kid, I’ve wanted a partner like JARVIS who could lend a hand in the physical world when my own hands were full. That ambition led me to transfer to Jilin University’s School of Artificial Intelligence and pursue embodied AI research. From helping Booster T1 get into position and shoot faster and more reliably in robot soccer to teaching Baxter to fold clothes with both arms, I found what I love: building robots that can act autonomously and improve through experience.</p><p>In my second year, I had the opportunity to join <a href="https://www.dexmal.com/">Dexmal</a> as an intern. Access to an industrial research environment let me experience the full research loop for the first time, from posing a question and designing a method to testing it experimentally. I learned to turn ideas into measurable questions, trace spikes in training loss back to their causes, and use failed rollouts to spot weaknesses in an architecture. Working on Dexbotic development and model integration, then studying VLA pretraining data and designing supervision tasks for embodied reasoning, deepened my understanding of vision-language-action (VLA) models.</p><p>Three questions emerged from that experience. How can a robot use what it remembers from earlier observations? How can tactile representations help it understand the state of contact? And how can online reinforcement learning help a VLA policy keep improving from the outcomes of its actions? These questions shaped my first set of papers: I led <a href="#s2mem">S²Mem</a> as sole first author and co-authored EvoTac-VLA and Sight-RLT.</p></div></header>
-<section id="ongoing">
-<h2>Selected Papers</h2>
-<article class="paper-row featured-paper" id="s2mem">
-  <div>
-    <h3>S²Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models</h3>
-    <p class="details"><strong>Jiahang Bai</strong><sup>1,2</sup>, Leyang Wang<sup>2,3</sup>, Zixuan Huang<sup>2,4</sup>, Wenxuan Guo<sup>2,5</sup>, Xutao Sun<sup>1</sup>, Kaixi Ying<sup>1</sup>, Xiaowen Qin<sup>1</sup>, Ze Chen<sup>2</sup>, Erjin Zhou<sup>2</sup>, Yixing Gao<sup>1</sup></p>
-    <p class="details">¹ Jilin University · ² Dexmal · ³ University of Science and Technology of China · ⁴ City University of Hong Kong · ⁵ Tsinghua University</p>
-    <p class="paper-status">Under review · Sole first author</p>
-    <p class="paper-description">Long-horizon manipulation often depends on fleeting visual cues, and most demonstrated actions offer little supervision for using history. As frames leave a short-term window, S²Mem uses subsequent robot motion to decide which to keep in long-term memory. An event-aligned prediction objective trains memory queries to recover frozen DINOv2 features of masked events. During action training, LoRA adapts the language model while the pretrained VLM backbone stays frozen.</p>
-    <div class="paper-resources"><a href="https://arxiv.org/abs/2612.06133">[arXiv]</a> <span>[Code · Coming soon]</span> <a href="https://jiahangbai.github.io/S2Mem/">[Project]</a></div>
-    <dl class="paper-metrics">
-      <div><dt>RoboTwin-MeM</dt><dd><strong>96.3%</strong><span>+21.1 pp vs. EventVLA</span></dd></div>
-      <div><dt>RMBench</dt><dd><strong>85.3%</strong><span>+17.5 pp vs. EventVLA</span></dd></div>
-      <div><dt>Real-robot mean · 2 platforms, 7 settings</dt><dd><strong>80.9%</strong><span>+41.4 pp vs. strongest baseline</span></dd></div>
-    </dl>
+
+<a href="#ongoing" class="skip">Skip to papers</a>
+<header class="bar">
+ <div class="wrap bar-inner">
+    <a class="brand" href="#about"><img alt="" src="assets/mark.svg" width="34" height="34">Within Reach</a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#ongoing">Papers</a><a href="#research">Research</a><a href="#experience">Experience</a>
+      <div class="more">
+        <button class="subtoggle" aria-expanded="false" aria-controls="subnav">More<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="subnav"><a href="#bio">Biography</a><a href="#open-source">Open Source</a><a href="#education">Education</a><a href="#honors">Awards</a><a href="#hobbies">Beyond Research</a><a href="#origin">Where It Started</a></div>
+      </div>
+    </nav>
+    <div class="tools">
+      <a class="language" href="zh.html" hreflang="zh-CN" lang="zh-CN"><svg class="ico i-globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.6"/><path d="M2.4 12h19.2"/></svg>中文</a>
+      <button class="mode" aria-label="Dark mode" hidden><svg class="ico i-moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2a9.3 9.3 0 0 1-11-11.1 9.3 9.3 0 1 0 11 11.1Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.9"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+      <button class="navtoggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="ico i-menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="ico i-close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+ </div>
+</header>
+<main>
+
+<section id="about" class="hero" aria-labelledby="name">
+ <div class="valley" aria-hidden="true"></div>
+ <div class="horizon" aria-hidden="true"></div>
+ <canvas id="particles" aria-hidden="true"></canvas>
+ <div class="wrap hero-in">
+  <div class="identity">
+    <div class="eyebrow"><span class="pulse"></span>Embodied AI Research</div>
+    <h1 id="name">Jiahang Bai <span lang="zh">白佳航</span></h1>
+    <p class="affiliation">Undergraduate <b>·</b> School of Artificial Intelligence, Jilin University</p>
+    <div class="mission">
+      <p class="goal">Building a <a href="#origin">JARVIS</a> <span>for the physical world.</span></p>
+      <p>I imagine a future where everyone has a robotic partner that learns alongside them and helps them do more than they could alone.</p>
+      <p>I study how robots remember what they see, sense contact, and learn from experience.</p>
+    </div>
+    <div class="actions">
+      <a class="primary" href="#ongoing">Selected work<svg class="ico i-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <a class="cv" href="assets/Jiahang_Bai_Research_CV.pdf" target="_blank" rel="noopener"><svg class="ico i-file" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zm0 0v6h6M8 13h8m-8 4h6"/></svg>CV<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+      <a class="biolink" href="#bio">My story<svg class="ico i-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <div class="social"><a href="mailto:baijh2323@mails.jlu.edu.cn" aria-label="Email"><svg class="ico i-mail" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.4"/><path d="m3 6 9 7 9-7"/></svg>Email</a><a href="https://github.com/JiahangBai" aria-label="GitHub"><svg class="ico i-github" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 1.2a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.08c-3.06.66-3.7-1.3-3.7-1.3-.5-1.26-1.22-1.59-1.22-1.59-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.9.1-.7.39-1.19.7-1.46-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.14-2.95-.12-.28-.5-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.12 2.92.7.76 1.13 1.74 1.13 2.94 0 4.23-2.57 5.16-5.02 5.44.4.34.74 1 .74 2.04v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1.2Z"/></svg>GitHub</a><a href="https://scholar.google.com/citations?user=Y4nSx00AAAAJ" aria-label="Google Scholar"><svg class="ico i-scholar" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/></svg>Scholar</a><a href="https://x.com/arcticfoxJa" aria-label="X"><svg class="ico i-x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l13 18h-5zM3 21l7.6-8.4m2.9-3.2L19.5 3"/></svg></a><a href="https://xhslink.cn/o/AUrNLGoAuPa" aria-label="小红书 · 北极狐"><svg class="ico i-book" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5Q8 3 12 6q4-3 9-1.5v15Q16 18 12 21q-4-3-9-1.5zM12 6v15"/></svg>小红书</a></div>
   </div>
-  <img class="paper-architecture" src="assets/s2mem-architecture-2026.png" alt="S²Mem architecture" loading="lazy">
-</article>
-<h3 class="ongoing-title">Co-authored Papers</h3>
-<ul class="details ongoing-list">
-<li><img class="coauthor-architecture" src="assets/evotac-architecture.png" alt="EvoTac-VLA architecture" loading="lazy">EvoTac-VLA: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation<br><span class="details">University of Science and Technology of China · Beijing Institute of Technology · Dexmal · Shantou University</span><br><span class="paper-status">Under review · Co-author</span><br>Visuotactile forecasting and contact modeling · vs FTP-1, UniVTAC 83.50% (+16.83 pp), OpenViTac 70.16% (+9.50 pp), real robots 77.3% (+25.3 pp)<div class="paper-resources"><a href="https://arxiv.org/abs/2612.09116">[arXiv]</a> <span>[Code · Coming soon]</span> <a href="https://diopwang.github.io/EvoTac-VLA/">[Project]</a></div></li>
-<li><img class="coauthor-architecture" src="assets/sight-rlt-architecture.png" alt="Sight-RLT architecture" loading="lazy">Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models<br><span class="details">City University of Hong Kong · University of Sydney · Dexmal</span><br><span class="paper-status">Under review · Co-author</span><br>Hidden pooling and Action-Q for online RL · ManiSkill-Fine vs RLT (+22.3% seen / +26.7% unseen, relative)<div class="paper-resources"><a href="https://arxiv.org/abs/2612.07033">[arXiv]</a> <span>[Code · Coming soon]</span> <a href="https://thesleepypig.github.io/Sight-RLT-web/">[Project]</a></div></li>
-</ul>
-</section>
-<section id="research">
-<h2>Research Interests</h2>
-<article class="research"><h3>A Better Action Generator</h3><p>I’m interested in the gap between the VLM and the Action Expert. A cue can be readable in the VLM’s representations even if the Action Expert never uses it. When most actions are predictable from the trajectory so far, how can we train a generator to draw on VLM reasoning at the decisive step while preserving fine control?</p></article>
-<article class="research"><h3>Learning from Context &amp; Self-Improvement</h3><p>I want to understand how robots can learn from a handful of demonstrations or their own attempts. Few-shot learning is hard because the current view often predicts the demonstrated action, leaving little supervision for which detail from the past should change what the robot does now. Even if a policy remembers a failed attempt, it still has to learn what went wrong and what to change on the next try.</p></article>
-<article class="research"><h3>Dexterous Manipulation</h3><p>Dexterous hands fascinate me because nearly identical finger motions can produce a secure grasp or a slip. I want action representations to capture the differences that matter to the outcome. If we can relate a motion to the change in contact felt at the fingertips, perhaps a hand with a different joint layout could use that skill too.</p></article>
-</section>
-
-<section id="patents">
-<h2>Patent Application</h2>
-<h3>Robot control for embodied AI</h3>
-<p>Named inventor · Chinese invention patent application filed</p>
-</section>
-<section id="experience"><h2>Research Experience</h2><article class="entry">
-  <img class="logo" src="assets/dexmal.png" alt="Dexmal logo" loading="lazy">
-  <div>
-    <div class="entry-head"><h3><a href="https://www.dexmal.com/">Dexmal</a></h3><span class="date">2026.01 – Present</span></div>
-    <p>Embodied AI Algorithm Intern</p>
-    <p class="details">Mentor: <a href="https://openreview.net/profile?id=~Ze_Chen8">Ze Chen</a></p>
-    <ul class="details internship-timeline">
-      <li><strong>2026.01 – 2026.02 · Dexbotic development and π₀ sampling distillation</strong> Tested model integrations and added open-source model support in <a href="https://github.com/dexmal/dexbotic">Dexbotic</a> (3.2k stars). Explored denoising-step distillation to speed up action generation.</li>
-      <li><strong>2026.03 – 2026.05 · DM05 embodied reasoning pretraining</strong> Designed embodied chain-of-thought (ECoT) tasks and supervision for spatial grounding, progress estimation and hierarchical planning, and reviewed candidate training data for DM05 (<a href="https://github.com/dexmal/opendm">OpenDM</a>, 2.7k stars).</li>
-      <li><strong>2026.06 – 2026.07 · Temporal context in VLA policies</strong> Explored how DM05 Memory could select and retrieve past observations. In August 2026, the team’s subsequent DM05-MEM system <a href="https://github.com/dexmal/opendm#news">ranked first on RoboDojo-Sim</a>.</li>
-      <li><strong>2026.08 – Present · Algorithm research</strong> Led the memory project as sole first author of S²Mem and co-authored two papers on tactile VLA and online RL. Across the three papers under review, the methods outperformed the evaluated baselines on RoboTwin-MeM, RMBench, UniVTAC and ManiSkill-Fine. Evaluated policies on DOS-W1, Mobile ALOHA, RealMan and ARX and trained models on clusters of 100+ GPUs.</li>
-    </ul>
-  </div>
-</article>
-<article class="entry">
-  <img class="logo intern-logo" src="assets/hkust-gz.png" alt="HKUST Guangzhou emblem" loading="lazy">
-  <div><div class="entry-head"><h3><a href="https://www.hkust-gz.edu.cn/">The Hong Kong University of Science and Technology (Guangzhou)</a></h3><span class="date">Jul. – Aug. 2026</span></div>
-  <p>Research Intern (Remote)</p><p class="details">Mentors: <a href="https://kolakivy.github.io/">Qiwei Liang</a> and Renjing Xu. Built a multi-task RL prototype for world action models and explored using dynamics supervision from rollouts to refine visual–action representations for policy updates.</p></div>
-</article>
-<article class="entry">
-  <img class="logo intern-logo" src="assets/cas-icon.png" alt="Chinese Academy of Sciences emblem" loading="lazy">
-  <div><div class="entry-head"><h3><a href="https://zxsq.ucas.ac.cn/login/index/ti">CAS Undergraduate Innovation and Research Training Program</a></h3><span class="date">Dec. 2024 – Jun. 2025</span></div>
-  <p>Research Intern (Remote)</p><p class="details">Mentor: Jianghao Wang (Institute of Geographic Sciences and Natural Resources Research, CAS). Designed LLM-based labeling for sentiment and depression-related social media text and explored fine-tuning BERT on the generated labels.</p></div>
-</article>
-
-<article class="entry">
-  <img class="logo intern-logo" src="assets/jlu-ai.png" alt="School of Artificial Intelligence, Jilin University" loading="lazy">
-  <div><div class="entry-head"><h3><a href="https://www.jlu.edu.cn/">Humanoid Robotics and Vision Laboratory, Jilin University</a></h3><span class="date">Dec. 2025 – Present</span></div>
-  <p>Research Intern</p><p class="details">Mentor: <a href="https://sai.jlu.edu.cn/info/1094/3451.htm">Yixing Gao</a>. Reproduced OpenVLA and π₀.₅, fine-tuned policies for real-robot shirt folding, and explored whether policies could retry after failed attempts.</p><p class="details">Worked with Baxter, RealMan, and LimX Dynamics TRON 2, and built <a href="https://github.com/JiahangBai/AdaChunkWAM">AdaChunkWAM</a> to adapt FastWAM’s action chunks and replanning to predicted scene changes.</p></div>
-</article>
-</section>
-
-<section id="open-source">
-<h2>Open-Source Contributions · 6k+ stars in total</h2>
-<article class="research"><div class="open-source-heading"><h3>EventVLA <small class="details">· CoRL 2026</small></h3><a class="repo-stars" href="https://github.com/Sage-PhysicalAI/EventVLA" aria-label="EventVLA GitHub repository, 86 stars"><span aria-hidden="true">★</span> 86 <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">Fixed episode continuity in RoboTwin-MeM training by keeping each episode in a persistent sampler slot. Validated with six unit tests and 100 randomized configurations</p><p class="open-source-pr"><a href="https://github.com/Sage-PhysicalAI/EventVLA/pull/8">Merged PR #8</a></p></article>
-<article class="research"><div class="open-source-heading"><h3>DM05 / OpenDM</h3><a class="repo-stars" href="https://github.com/dexmal/opendm" aria-label="DM05 / OpenDM GitHub repository, 2.7k stars"><span aria-hidden="true">★</span> 2.7k <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">Ran experiments and evaluated memory-enabled policies for long-horizon manipulation on Dexmal’s internal DM05 memory branch</p></article>
-<article class="research"><div class="open-source-heading"><h3>Dexbotic</h3><a class="repo-stars" href="https://github.com/dexmal/dexbotic" aria-label="Dexbotic GitHub repository, 3.2k stars"><span aria-hidden="true">★</span> 3.2k <span class="repo-platform">GitHub</span><span aria-hidden="true"> ↗</span></a></div><p class="details">Tested model integrations and helped expand open-source model support in Dexmal’s internal VLA toolbox repository</p></article>
-</section>
-<section id="education">
-<h2>Education</h2>
-<article class="entry">
-  <img class="logo education-logo" src="assets/jlu-seal.png" alt="Jilin University seal" loading="lazy">
-  <div>
-    <h3><a href="https://www.jlu.edu.cn/">Jilin University</a></h3>
-    <div class="entry-head"><p>Undergraduate in Artificial Intelligence</p><p class="date">2024 – Present</p></div>
-    <p class="details"><a href="https://sai.jlu.edu.cn/">School of Artificial Intelligence · Cumulative GPA 3.73/4.00</a></p>
-    <div class="entry-head"><p>Undergraduate in Geographic Information Science</p><p class="date">2023 – 2024</p></div>
-  </div>
-</article>
-</section>
-
-<section id="personal">
-<h2>Outside Research</h2>
-<h3 id="honors">Competitions &amp; Awards</h3>
-
-<article class="award-feature"><div class="award-year">2026</div><div><a class="award-certificate" href="assets/robocup-2026-public.webp" target="_blank" rel="noopener"><img src="assets/robocup-2026-public.webp" alt="View RoboCup China second-prize certificate" loading="lazy"></a><div class="award-label">NATIONAL ROBOTICS COMPETITION</div><h3><a href="https://www.caa.org.cn/article/191/6195.html">RoboCup China Open · Humanoid Soccer (Large)</a></h3><p class="award-result"><a href="assets/robocup-2026-public.webp">National Second Prize</a> <span class="award-divider">/</span> Top 8 Nationwide</p><p class="lead-role">Team Captain</p><p class="details">Designed and developed core algorithms, including robot positioning and return-to-field logic. Used feedback from real-robot trials to tune movement speed and improve shooting performance. As captain, coordinated the team, organized practice and task assignments, and served as the point of contact with competition organizers.</p></div></article>
-<article class="award-feature"><div class="award-year">2025</div><div><a class="award-certificate" href="assets/mcm-finalist-2025-public.webp" target="_blank" rel="noopener"><img src="assets/mcm-finalist-2025-public.webp" alt="View MCM Finalist certificate" loading="lazy"></a><div class="award-label">INTERNATIONAL MATHEMATICAL MODELING COMPETITION</div><h3>MCM/ICM · Finalist Award</h3><p class="award-result"><a href="https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/2025_MCM_Problem_C_Results.pdf#page=14">Jilin University’s sole Problem C Finalist · Top 2% in MCM</a></p><p class="lead-role">Team Captain</p><p class="details">As team captain for 2025 MCM Problem C, led problem decomposition and model formulation and designed and implemented the core algorithms. Focused on two questions: forecasting Olympic gold-medal counts and estimating the “great coach” effect. Used LSTM-based modeling for medal forecasting.</p></div></article>
-<p class="details">Report · <a href="https://mp.weixin.qq.com/s/TONbN0jL97cidkeUOd3OWg">Student competition coverage</a></p>
-<div class="leadership"><h3>Campus Experience</h3><p><strong>Leadership</strong> · Served as class monitor, student counselor assistant, head of campus culture and publicity director of Jilin University’s Lenovo IDEA Club.</p><p class="details">Report · <a href="https://mp.weixin.qq.com/s/-CR4iiOFx83Kbp5x8P1b0Q">Student counselor assistant feature</a></p><p><strong>University honors</strong> · Selected for the Xinghuo Liaoyuan Student Program. Received multiple academic scholarships and honors as an outstanding student leader, outstanding student (school level), outstanding Youth League member and outstanding volunteer.</p><h4>Other awards</h4><ul class="awards"><li><time>2024</time><span>Third Prize, National College Student Mathematics Competition</span></li><li><time>2024</time><span>Second Prize, Jilin Provincial Virtual Reality Competition; Merit Award, SuperMap Cup University GIS Competition, Application Development Track</span></li></ul></div>
-<div class="leadership hobbies" id="hobbies"><h3>Hobbies</h3><p>I play basketball and have competed in interdepartmental tournaments at Jilin University. Kyrie Irving is my favorite player.</p><p class="details">Report · <a href="https://mp.weixin.qq.com/s/jBBe-aK7J_uYt_GGxvR-3g">Interdepartmental basketball coverage</a></p><p>I enjoy singing and listening to R&amp;B and hip-hop.</p><p>I love a good TV series. I’ve watched <em>Gotham</em>, <em>Shameless</em>, <em>Sherlock</em>, and <em>Breaking Bad</em>. For comedy, two of my favorites are <em>Friends</em> and <em>The Big Bang Theory</em>.</p><p>I’m also a fan of Marvel comics and films. One scene from watching <em>Iron Man</em> as a kid has stayed with me: Tony can’t quite reach the arc reactor, and <a href="https://www.youtube.com/watch?v=Mex-8bbIjEI&amp;t=62s">DUM-E hands it to him</a>. That was probably my first glimpse of what I wanted AI and robots to be able to do. I’d still love to build an arm like that for my desk, even if the first thing it learns is to pass me my water while I’m coding.</p><figure style="margin:1rem 0 0;max-width:520px"><img src="assets/dume-reactor.jpg" loading="lazy" alt="DUM-E holds the glass case around the arc reactor as Tony reaches up to take it" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption class="details">Iron Man (2008) · <a href="https://propstoreauction.com/lot-details/index/catalog/138/lot/28423">Propstore</a></figcaption></figure></div>
-</section>
-<footer class="site-footer">
-  <span>© 2026 Jiahang Bai · Last updated: December 2026</span>
-  <div class="site-like" data-liked-label="Thanks!" data-error-label="Couldn’t save your like. Try again?" hidden>
-    <button type="button" class="like-button" aria-disabled="false">
-      <span class="like-heart" aria-hidden="true">♡</span>
-      <span class="like-label" aria-live="polite">Leave a like</span>
-      <span class="like-count" hidden></span>
+  <div class="art">
+   <div class="core">
+    <svg class="scope" viewBox="-240 -240 480 480" fill="none" stroke="currentColor" aria-hidden="true">
+    <defs>
+      <path id="ticks" d="M0 -179v10 M0 -179v5" stroke-width="1.2"/>
+      <path id="cross" d="M0 -221v16M-4 -213H4" stroke-width="1.15"/>
+      <g id="node"><circle r="7" fill="var(--paper)" stroke-width="1.3"/><circle r="3" fill="currentColor" stroke="none"/></g>
+    </defs>
+    <circle r="214" stroke-width="1" opacity="0.36" stroke-dasharray="1 5"/><circle r="197" stroke-width="0.85" opacity="0.38" stroke-dasharray="none"/><circle r="181" stroke-width="0.75" opacity="0.25" stroke-dasharray="none"/><g opacity=".75"><use href="#cross" transform="rotate(0)"/><use href="#cross" transform="rotate(90)"/><use href="#cross" transform="rotate(180)"/><use href="#cross" transform="rotate(270)"/></g><circle r="176" stroke-width="6" opacity="0.46" stroke-dasharray="1 5.14"/><g opacity=".95">
+      <use href="#ticks" transform="rotate(0)"/>
+      <use href="#ticks" transform="rotate(15)"/>
+      <use href="#ticks" transform="rotate(30)"/>
+      <use href="#ticks" transform="rotate(45)"/>
+      <use href="#ticks" transform="rotate(60)"/>
+      <use href="#ticks" transform="rotate(75)"/>
+      <use href="#ticks" transform="rotate(90)"/>
+      <use href="#ticks" transform="rotate(105)"/>
+      <use href="#ticks" transform="rotate(120)"/>
+      <use href="#ticks" transform="rotate(135)"/>
+      <use href="#ticks" transform="rotate(150)"/>
+      <use href="#ticks" transform="rotate(165)"/>
+      <use href="#ticks" transform="rotate(180)"/>
+      <use href="#ticks" transform="rotate(195)"/>
+      <use href="#ticks" transform="rotate(210)"/>
+      <use href="#ticks" transform="rotate(225)"/>
+      <use href="#ticks" transform="rotate(240)"/>
+      <use href="#ticks" transform="rotate(255)"/>
+      <use href="#ticks" transform="rotate(270)"/>
+      <use href="#ticks" transform="rotate(285)"/>
+      <use href="#ticks" transform="rotate(300)"/>
+      <use href="#ticks" transform="rotate(315)"/>
+      <use href="#ticks" transform="rotate(330)"/>
+      <use href="#ticks" transform="rotate(345)"/></g><circle r="158" stroke-width="1" opacity="0.6" stroke-dasharray="none"/><circle r="151" stroke-width="0.8" opacity="0.32" stroke-dasharray="none"/><circle r="140" stroke-width="1.3" opacity="0.78" stroke-dasharray="none"/><g class="optics" stroke="currentColor" opacity=".78">
+      <circle r="201" stroke-dasharray="1 10.28" stroke-width="4.5" opacity=".55"/>
+      <circle r="206" stroke-width="1" stroke-dasharray="42 6 2 6 92 175.58" opacity=".54"/>
+      <circle r="165" stroke-width="5" stroke-dasharray="28 3 5 3 5 3 5 120.79" opacity=".48" transform="rotate(-28)"/>
+     </g><g class="rim"><circle r="216" stroke="none"/><path stroke-width="1.35" opacity="0.8" d="M187.74 9.84A188 188 0 0 1 155.86 105.13"/><path stroke-width="3.7" opacity="0.87" d="M187.74 9.84A188 188 0 0 1 185.69 29.41"/><path stroke-width="1.35" opacity="0.8" d="M70.43 174.31A188 188 0 0 1 -73.46 173.05"/><path stroke-width="3.7" opacity="0.87" d="M70.43 174.31A188 188 0 0 1 51.82 180.72"/><path stroke-width="1.35" opacity="0.8" d="M-107.83 154.00A188 188 0 0 1 -168.97 82.41"/><path stroke-width="3.7" opacity="0.87" d="M-107.83 154.00A188 188 0 0 1 -123.34 141.89"/><path stroke-width="1.35" opacity="0.8" d="M-187.74 -9.84A188 188 0 0 1 -99.62 -159.43"/><path stroke-width="3.7" opacity="0.87" d="M-187.74 -9.84A188 188 0 0 1 -185.69 -29.41"/><path stroke-width="1.35" opacity="0.8" d="M-54.97 -179.79A188 188 0 0 1 32.65 -185.14"/><path stroke-width="3.7" opacity="0.87" d="M-54.97 -179.79A188 188 0 0 1 -35.87 -184.55"/><path stroke-width="1.35" opacity="0.8" d="M110.50 -152.10A188 188 0 0 1 182.42 -45.48"/><path stroke-width="3.7" opacity="0.87" d="M110.50 -152.10A188 188 0 0 1 125.80 -139.71"/><path stroke-width="4" opacity="0.86" d="M-36.29 -145.54A150 150 0 0 1 65.76 -134.82"/><path stroke-width="4" opacity="0.45" d="M69.03 -133.17A150 150 0 0 1 83.88 -124.36"/><path stroke-width="2" opacity="0.42" d="M90.27 -119.80A150 150 0 0 1 139.08 -56.19"/><path stroke-width="3" opacity="0.74" d="M148.15 -23.47A150 150 0 0 1 148.88 -18.28"/><path stroke-width="3" opacity="0.74" d="M149.43 -13.07A150 150 0 0 1 149.79 -7.85"/><path stroke-width="3" opacity="0.74" d="M149.98 -2.62A150 150 0 0 1 149.98 2.62"/><path stroke-width="3" opacity="0.74" d="M149.79 7.85A150 150 0 0 1 149.43 13.07"/><path stroke-width="1.6" opacity="0.35" d="M13.94 -159.39A160 160 0 0 1 127.78 -96.29"/><path stroke-width="4" opacity="0.86" d="M144.19 41.35A150 150 0 0 1 83.88 124.36"/><path stroke-width="4" opacity="0.45" d="M80.82 126.37A150 150 0 0 1 65.76 134.82"/><path stroke-width="2" opacity="0.42" d="M58.61 138.08A150 150 0 0 1 -20.88 148.54"/><path stroke-width="3" opacity="0.74" d="M-53.76 140.04A150 150 0 0 1 -58.61 138.08"/><path stroke-width="3" opacity="0.74" d="M-63.39 135.95A150 150 0 0 1 -68.10 133.65"/><path stroke-width="3" opacity="0.74" d="M-72.72 131.19A150 150 0 0 1 -77.26 128.58"/><path stroke-width="3" opacity="0.74" d="M-81.70 125.80A150 150 0 0 1 -86.04 122.87"/><path stroke-width="1.6" opacity="0.35" d="M131.06 91.77A160 160 0 0 1 19.50 158.81"/><path stroke-width="4" opacity="0.86" d="M-107.90 104.20A150 150 0 0 1 -149.63 10.46"/><path stroke-width="4" opacity="0.45" d="M-149.85 6.80A150 150 0 0 1 -149.63 -10.46"/><path stroke-width="2" opacity="0.42" d="M-148.88 -18.28A150 150 0 0 1 -118.20 -92.35"/><path stroke-width="3" opacity="0.74" d="M-94.40 -116.57A150 150 0 0 1 -90.27 -119.80"/><path stroke-width="3" opacity="0.74" d="M-86.04 -122.87A150 150 0 0 1 -81.70 -125.80"/><path stroke-width="3" opacity="0.74" d="M-77.26 -128.58A150 150 0 0 1 -72.72 -131.19"/><path stroke-width="3" opacity="0.74" d="M-68.10 -133.65A150 150 0 0 1 -63.39 -135.95"/><path stroke-width="1.6" opacity="0.35" d="M-145.01 67.62A160 160 0 0 1 -147.28 -62.52"/><g transform="rotate(-42)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g><g transform="rotate(61)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g><g transform="rotate(157)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g><g transform="rotate(252)"><use href="#node" x="197"/><path d="M204 0h8" opacity=".6"/></g></g><path transform="rotate(0)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/><path transform="rotate(90)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/><path transform="rotate(180)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/><path transform="rotate(270)" fill="currentColor" stroke="none" d="M-4 -168h8l-4 6Z"/></svg>
+    <img class="portrait" width="480" height="480" fetchpriority="high" src="assets/portrait-mountains.jpg" alt="Jiahang Bai in a mountain valley">
+    <button class="ignite" type="button" hidden aria-label="Send a pulse through the particle field" title="Send a pulse through the particle field">
+     <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor">
+      <circle r="17.5" stroke-width="1" opacity=".65" stroke-dasharray="33 3.65" transform="rotate(-25)"/>
+      <circle r="14.3" stroke-width="3.3" stroke-dasharray="5.2 2.29" transform="rotate(5)"/>
+      <path d="M-8 -4.7H8L0 9.1Z" stroke-width="1.6" stroke-linejoin="round" fill="currentColor"/>
+     </svg>
     </button>
-    <span class="like-status" role="status"></span>
+   </div>
   </div>
-</footer>
+ </div>
+</section>
+<div class="wrap body-wrap">
+<section class="part papers" id="ongoing"><div class="section-head"><h2><span class="number" aria-hidden="true">01</span>Selected Papers</h2><nav class="nodes" aria-label="Jump to a paper">
+    <a href="#s2mem" aria-current="location">Memory</a><i></i><a href="#evotac">Touch</a><i></i><a href="#sight">Learning</a></nav></div>
+  <article id="s2mem" class="paper featured">
+    <div class="demo">
+      <video playsinline controls preload="none" aria-label="S²Mem · Button pressing" poster="assets/case-ours-workspace.jpg" src="assets/s2mem-buttons.mp4?v=4"></video>
+      <!-- Demo source: https://jiahangbai.github.io/S2Mem/ -->
+      <button type="button" hidden aria-label="Play S²Mem · Button pressing"><span class="play"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg></span><span>Button pressing</span></button>
+     </div>
+    <div class="summary">
+      <div class="credit"><span>Sole first author</span> Under review</div>
+      <h3 lang="en"><a href="https://jiahangbai.github.io/S2Mem/"><strong>S²Mem</strong>: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models</a></h3>
+      <p>How can a robot act on something it saw only briefly, long after it’s gone?</p>
+      <ul class="results" aria-label="Mean success rates">
+<li style="--rate:96.3%"><b>96.3%</b>RoboTwin-MeM</li>
+<li style="--rate:85.3%"><b>85.3%</b>RMBench</li>
+<li style="--rate:80.9%"><b>80.9%</b>Real robots</li></ul>
+      <div class="resources"><a href="https://arxiv.org/abs/2612.06133">arXiv<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://jiahangbai.github.io/S2Mem/">Project<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+        <button aria-expanded="false" aria-controls="method-s2mem" aria-label="S²Mem Details" hidden>Details<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div id="method-s2mem" class="method">
+      <div>
+<p class="details"><strong>Jiahang Bai</strong><sup>1,2</sup>, Leyang Wang<sup>2,3</sup>, Zixuan Huang<sup>2,4</sup>, Wenxuan Guo<sup>2,5</sup>, Xutao Sun<sup>1</sup>, Kaixi Ying<sup>1</sup>, Xiaowen Qin<sup>1</sup>, Ze Chen<sup>2</sup>, Erjin Zhou<sup>2</sup>, Yixing Gao<sup>1</sup></p>
+<p class="details">¹ Jilin University · ² Dexmal · ³ University of Science and Technology of China · ⁴ City University of Hong Kong · ⁵ Tsinghua University</p>
+<p class="paper-description">Long-horizon manipulation often depends on fleeting visual cues, and most demonstrated actions offer little supervision for using history. As frames leave a short-term window, S²Mem uses subsequent robot motion to decide which to keep in long-term memory. An event-aligned prediction objective trains memory queries to recover frozen DINOv2 features of masked events. During action training, LoRA adapts the language model while the pretrained VLM backbone stays frozen.</p><dl class="paper-metrics">
+<div><dt>RoboTwin-MeM</dt><dd><strong>96.3%</strong><span>+21.1 pp vs. EventVLA</span></dd></div>
+<div><dt>RMBench</dt><dd><strong>85.3%</strong><span>+17.5 pp vs. EventVLA</span></dd></div>
+<div><dt>Real-robot mean · 2 platforms, 7 settings</dt><dd><strong>80.9%</strong><span>+41.4 pp vs. strongest baseline</span></dd></div>
+</dl></div>
+      <a class="diagram" href="assets/s2mem-architecture-2026.png" target="_blank" rel="noopener"><img alt="S²Mem architecture" class="paper-architecture" loading="lazy" src="assets/s2mem-architecture-2026.png"/><svg class="ico i-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-6 6M10 20H4v-6m1 5 6-6"/></svg></a>
+    </div>
+  </article>
+  <article id="evotac" class="paper also">
+    <div class="demo">
+      <video playsinline controls preload="none" aria-label="EvoTac-VLA · Grasp chip" poster="assets/evotac-grasp.jpg" src="assets/evotac-grasp.mp4"></video>
+      <!-- Demo source: https://diopwang.github.io/EvoTac-VLA/assets/demos/real-world/grasp-chip/trial-3.mp4?v=70 -->
+      <button type="button" hidden aria-label="Play EvoTac-VLA · Grasp chip"><span class="play"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg></span><span>Grasp chip</span></button>
+     </div>
+    <div class="summary">
+      <div class="credit"><span>Co-author</span> Under review</div>
+      <h3 lang="en"><a href="https://diopwang.github.io/EvoTac-VLA/"><strong>EvoTac-VLA</strong>: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation</a></h3>
+      <p>EvoTac-VLA uses recent touch signals to anticipate how a grip will change as the robot moves.</p>
+      
+      <div class="resources"><a href="https://arxiv.org/abs/2612.09116">arXiv<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://diopwang.github.io/EvoTac-VLA/">Project<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+        <button aria-expanded="false" aria-controls="method-evotac" aria-label="EvoTac-VLA Details" hidden>Details<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div id="method-evotac" class="method">
+      <div class="study">
+        <h4>Abstract</h4>
+        <p class="paper-description">A single touch reading can look the same as a grip tightens or loosens. EvoTac-VLA learns to tell them apart from a short sequence of tactile readings, using 3D contact forces and their changes as training signals. As the model plans a movement, it also predicts what the robot will see and feel next. These predictions guide the action before new sensor readings arrive.</p>
+        <h5>Mean success rate · gain over FTP-1</h5>
+        <dl class="paper-metrics"><div><dt>UniVTAC</dt><dd><strong>83.50%</strong><span>+16.83 pp</span></dd></div><div><dt>OpenViTac</dt><dd><strong>70.16%</strong><span>+9.50 pp</span></dd></div><div><dt>5 real-world tasks</dt><dd><strong>77.3%</strong><span>+25.3 pp</span></dd></div></dl>
+        <p class="affiliations">University of Science and Technology of China · Beijing Institute of Technology · Dexmal · Shantou University</p>
+      </div>
+      <a class="diagram" href="assets/evotac-architecture.png" target="_blank" rel="noopener"><img alt="EvoTac-VLA architecture" class="coauthor-architecture" loading="lazy" src="assets/evotac-architecture.png"/><svg class="ico i-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-6 6M10 20H4v-6m1 5 6-6"/></svg></a>
+    </div>
+  </article>
+  <article id="sight" class="paper also">
+    <div class="demo">
+      <video playsinline controls preload="none" aria-label="Sight-RLT · Charger insertion" poster="assets/sight-charger.webp" src="assets/sight-charger.mp4"></video>
+      <!-- Demo source: https://thesleepypig.github.io/Sight-RLT-web/assets/videos/hero/charger.mp4 -->
+      <button type="button" hidden aria-label="Play Sight-RLT · Charger insertion"><span class="play"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg></span><span>Charger insertion</span></button>
+     </div>
+    <div class="summary">
+      <div class="credit"><span>Co-author</span> Under review</div>
+      <h3 lang="en"><a href="https://thesleepypig.github.io/Sight-RLT-web/"><strong>Sight-RLT</strong>: Control-Oriented RL Tokens from Vision-Language-Action Models</a></h3>
+      <p>Sight-RLT helps a robot refine precise movements, like inserting a charger, while keeping its pretrained VLA model frozen.</p>
+      
+      <div class="resources"><a href="https://arxiv.org/abs/2612.07033">arXiv<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://thesleepypig.github.io/Sight-RLT-web/">Project<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a><a href="https://github.com/theSleepyPig/Sight-RLT">Code<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+        <button aria-expanded="false" aria-controls="method-sight" aria-label="Sight-RLT Details" hidden>Details<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div id="method-sight" class="method">
+      <div class="study">
+        <h4>Abstract</h4>
+        <p class="paper-description">Inserting a charger can hinge on a small offset between the plug and the socket. Averaging features across a scene can obscure that detail. Sight-RLT combines a global summary of frozen VLA features (hidden pooling) with a second readout that learns from demonstrated actions where to focus (Action-Q). The policy and value networks each interpret both signals in the current control context before combining them for online reinforcement learning.</p>
+        <h5>ManiSkill-Fine · relative improvement over RLT</h5>
+        <dl class="paper-metrics"><div><dt>Seen initializations</dt><dd><strong>+22.3%</strong></dd></div><div><dt>Unseen initializations</dt><dd><strong>+26.7%</strong></dd></div></dl>
+        <p class="affiliations">City University of Hong Kong · University of Sydney · Dexmal</p>
+      </div>
+      <a class="diagram" href="assets/sight-rlt-architecture.png" target="_blank" rel="noopener"><img alt="Sight-RLT architecture" class="coauthor-architecture" loading="lazy" src="assets/sight-rlt-architecture.png"/><svg class="ico i-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-1-5-6 6M10 20H4v-6m1 5 6-6"/></svg></a>
+    </div>
+  </article></section>
+
+<section class="part" id="research">
+<div class="section-head"><h2><span class="number" aria-hidden="true">02</span>Research Interests</h2></div>
+<div class="questions">
+  <details class="interest">
+    <summary>
+      <svg class="ico i-action" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20c6-2 4-16 11-16h6m-4-3 4 3-4 3M3 18c7-15 11 8 18-4"/><circle cx="20" cy="14" r="2"/></svg>
+      <h3>Native Alignment of Vision, Language &amp; Action</h3>
+      <span class="interest-toggle">Details<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </summary>
+    <div class="interest-copy">
+      <p class="question">How does a robot learn what “gently” means when picking up a paper cup?</p>
+      <p>As its fingers close, the robot sees the rim bend and feels the paper resist. I want robots to learn a shared representation of vision, language, and action. The challenge is to let a word guide the grasp and let the outcome of that grasp refine what the word means.</p>
+    </div>
+  </details>
+  <details class="interest">
+    <summary>
+      <svg class="ico i-memory" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>
+      <h3>Continual &amp; Lifelong Learning</h3>
+      <span class="interest-toggle">Details<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </summary>
+    <div class="interest-copy">
+      <p class="question">If the cup slips, what should the robot do differently next time?</p>
+      <p>I want robots to learn from context, including a quick demonstration or a failed grasp, and retain that lesson as they acquire new skills. I’m also interested in recursive self-improvement (RSI). Can a robot use its failures to design better ways to practice?</p>
+    </div>
+  </details>
+  <details class="interest">
+    <summary>
+      <svg class="ico i-hand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14V6a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v7a6.5 6.5 0 0 1-6.5 6.5H12a7 7 0 0 1-5.6-2.8l-3.9-5.2c-1.1-1.7 1.1-3.6 2.6-2.1Z"/></svg>
+      <h3>Dexterous Manipulation &amp; Human–Robot Interaction</h3>
+      <span class="interest-toggle">Details<svg class="ico i-chev" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </summary>
+    <div class="interest-copy">
+      <p class="question">When should a robot offer the cup, and when should it let go?</p>
+      <p>I think of <a href="#origin">DUM-E handing Tony the arc reactor</a>. A robot might change its viewpoint to see what someone is reaching for, then ask if their intent is unclear. I want dexterous hands to use fingertip sensing to tell when the person has a secure grip.</p>
+    </div>
+  </details>
+</div>
+<details id="bio">
+<summary>My path into robotics<svg class="ico i-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
+<div class="biography">
+<p class="bio-lead">What would it take for a robot to spend a lifetime learning with us?</p>
+<div class="bio-body">
+<p>I’d like a robot to learn enough about a person to help them live more independently. Think of teaching a robot to make breakfast in your kitchen. Could it learn how you like things done, notice when you need an extra hand, and still be useful when you move to a new home? I want to build robots that can carry what they learn from one task to the next, for years.</p>
+<p>A scene in <a href="#origin"><em>Iron Man</em></a> first got me thinking about this as a kid. That curiosity led me to transfer to the School of Artificial Intelligence at Jilin University. I worked on positioning and shooting for Booster T1 in robot soccer, then taught Baxter to fold clothes with both arms. On the field and at the folding table, I kept coming back to the same question. When something goes wrong, how can the robot work out what to do differently next time?</p>
+<p>I joined <a href="https://www.dexmal.com/">Dexmal</a> in my second year. I worked on Dexbotic, VLA pretraining data, and tasks for embodied reasoning. Tracing training failures back to their causes and testing policies on real robots taught me how to turn a broad question into an experiment.</p>
+<p>My first steps toward that goal have been to study what a robot remembers, what it can feel, and how it improves with practice. I led <a href="#s2mem">S²Mem</a> as sole first author and co-authored <a href="#evotac">EvoTac-VLA</a> and <a href="#sight">Sight-RLT</a>.</p>
+</div>
+</div></details>
+</section>
+<section class="patent" id="patents"><span>Patent application</span><div>
+<h3>Robot control for embodied AI</h3>
+<p>Named inventor · Chinese invention patent application filed</p></div></section>
+<section class="part" id="experience"><div class="section-head"><h2><span class="number" aria-hidden="true">03</span>Research Experience</h2></div>
+        <article class="entry" id="dexmal">
+<img alt="Dexmal logo" class="logo" loading="lazy" src="assets/dexmal.png"/>
+<div>
+<div class="entry-head">
+<h3><a href="https://www.dexmal.com/">Dexmal</a></h3><span class="date">2026.01 – Present</span></div>
+<p>Embodied AI Algorithm Intern</p>
+<p class="details">Mentor: <a href="https://openreview.net/profile?id=~Ze_Chen8">Ze Chen</a></p>
+<dl class="work-tags">
+  <dt>Participated in</dt>
+  <dd>
+    <a href="https://github.com/dexmal/dexbotic">Dexbotic</a>
+    <a href="https://github.com/dexmal/opendm">DM05 / OpenDM</a>
+    <a href="https://github.com/dexmal/opendm#news">DM05 Memory</a>
+  </dd>
+  <dt>Papers</dt>
+  <dd>
+    <a href="#s2mem">S²Mem <span>· Sole first author</span></a>
+    <a href="#evotac">EvoTac-VLA</a>
+    <a href="#sight">Sight-RLT</a>
+  </dd>
+</dl>
+<details>
+<summary>Internship timeline<svg aria-hidden="true" class="ico i-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"></path></svg></summary>
+<ul class="details internship-timeline">
+<li><strong>2026.01 – 2026.02 · Dexbotic development and π₀ sampling distillation</strong> Tested model integrations and added open-source model support in <a href="https://github.com/dexmal/dexbotic">Dexbotic</a> (3.2k stars). Explored denoising-step distillation to speed up action generation.</li>
+<li><strong>2026.03 – 2026.05 · DM05 embodied reasoning pretraining</strong> Designed embodied chain-of-thought (ECoT) tasks and supervision for spatial grounding, progress estimation and hierarchical planning, and reviewed candidate training data for DM05 (<a href="https://github.com/dexmal/opendm">OpenDM</a>, 2.7k stars).</li>
+<li><strong>2026.06 – 2026.07 · Temporal context in VLA policies</strong> Explored how DM05 Memory could select and retrieve past observations. In August 2026, the team’s subsequent DM05-MEM system <a href="https://github.com/dexmal/opendm#news">ranked first on RoboDojo-Sim</a>.</li>
+<li><strong>2026.08 – Present · Algorithm research</strong> Led the memory project as sole first author of S²Mem and co-authored two papers on tactile VLA and online RL. Across the three papers under review, the methods outperformed the evaluated baselines on RoboTwin-MeM, RMBench, UniVTAC and ManiSkill-Fine. Evaluated policies on DOS-W1, Mobile ALOHA, RealMan and ARX and trained models on clusters of 100+ GPUs.</li>
+</ul></details></div>
+</article>
+<article class="entry">
+<img alt="HKUST Guangzhou emblem" class="logo intern-logo" loading="lazy" src="assets/hkust-gz.png"/>
+<div><div class="entry-head">
+<h3><a href="https://www.hkust-gz.edu.cn/">The Hong Kong University of Science and Technology (Guangzhou)</a></h3><span class="date">Jul. – Aug. 2026</span></div>
+<p>Research Intern (Remote)</p>
+<p class="details">Mentors: <a href="https://kolakivy.github.io/">Qiwei Liang</a> and Renjing Xu. Built a multi-task RL prototype for world action models and explored using dynamics supervision from rollouts to refine visual–action representations for policy updates.</p></div>
+</article>
+<article class="entry">
+<img alt="School of Artificial Intelligence, Jilin University" class="logo intern-logo" loading="lazy" src="assets/jlu-ai.png"/>
+<div><div class="entry-head">
+<h3><a href="https://www.jlu.edu.cn/">Humanoid Robotics and Vision Laboratory, Jilin University</a></h3><span class="date">Dec. 2025 – Present</span></div>
+<p>Research Intern</p>
+<p class="details">Mentor: <a href="https://sai.jlu.edu.cn/info/1094/3451.htm">Yixing Gao</a>. Reproduced OpenVLA and π₀.₅, fine-tuned policies for real-robot shirt folding, and explored whether policies could retry after failed attempts.</p>
+<p class="details">Worked with Baxter, RealMan, and LimX Dynamics TRON 2, and built <a href="https://github.com/JiahangBai/AdaChunkWAM">AdaChunkWAM</a> to adapt FastWAM’s action chunks and replanning to predicted scene changes.</p></div>
+</article>
+<article class="entry">
+<img alt="Chinese Academy of Sciences emblem" class="logo intern-logo" loading="lazy" src="assets/cas-icon.png"/>
+<div><div class="entry-head">
+<h3><a href="https://zxsq.ucas.ac.cn/login/index/ti">CAS Undergraduate Innovation and Research Training Program</a></h3><span class="date">Dec. 2024 – Jun. 2025</span></div>
+<p>Research Intern (Remote)</p>
+<p class="details">Mentor: Jianghao Wang (Institute of Geographic Sciences and Natural Resources Research, CAS). Designed LLM-based labeling for sentiment and depression-related social media text and explored fine-tuning BERT on the generated labels.</p></div>
+</article></section>
+<section class="part" id="open-source"><div class="section-head"><h2><span class="number" aria-hidden="true">04</span>Open Source</h2><span class="total">6k+ stars across projects</span></div>
+        <article class="research"><div class="open-source-heading">
+<h3>EventVLA <small class="details">· CoRL 2026</small></h3><a aria-label="EventVLA GitHub repository, 86 stars" class="repo-stars" href="https://github.com/Sage-PhysicalAI/EventVLA"><span aria-hidden="true">★</span> 86 <span aria-hidden="true"> ↗</span></a></div>
+<p class="details">Fixed episode continuity in RoboTwin-MeM training by keeping each episode in a persistent sampler slot. Validated with six unit tests and 100 randomized configurations</p>
+<p class="open-source-pr"><a href="https://github.com/Sage-PhysicalAI/EventVLA/pull/8">Merged PR #8</a></p></article>
+<article class="research"><div class="open-source-heading">
+<h3>DM05 / OpenDM</h3><a aria-label="DM05 / OpenDM GitHub repository, 2.7k stars" class="repo-stars" href="https://github.com/dexmal/opendm"><span aria-hidden="true">★</span> 2.7k <span aria-hidden="true"> ↗</span></a></div>
+<p class="details">Ran experiments and evaluated memory-enabled policies for long-horizon manipulation on Dexmal’s internal DM05 memory branch</p></article>
+<article class="research"><div class="open-source-heading">
+<h3>Dexbotic</h3><a aria-label="Dexbotic GitHub repository, 3.2k stars" class="repo-stars" href="https://github.com/dexmal/dexbotic"><span aria-hidden="true">★</span> 3.2k <span aria-hidden="true"> ↗</span></a></div>
+<p class="details">Tested model integrations and helped expand open-source model support in Dexmal’s internal VLA toolbox repository</p>
+</article>
+</section>
+<section class="part" id="education"><div class="section-head"><h2><span class="number" aria-hidden="true">05</span>Education</h2></div>
+        <article class="entry">
+<img alt="Jilin University seal" class="logo education-logo" loading="lazy" src="assets/jlu-seal.png"/>
+<div>
+<h3><a href="https://www.jlu.edu.cn/">Jilin University</a></h3>
+<div class="entry-head">
+<p>Undergraduate in Artificial Intelligence</p>
+<p class="date">2024 – Present</p></div>
+<p class="details"><a href="https://sai.jlu.edu.cn/">School of Artificial Intelligence · Cumulative GPA 3.73/4.00</a></p>
+<div class="entry-head">
+<p>Undergraduate in Geographic Information Science</p>
+<p class="date">2023 – 2024</p></div>
+</div>
+</article></section>
+<section class="part" id="personal"><div id='honors'><div class="section-head"><h2><span class="number" aria-hidden="true">06</span>Awards &amp; Activities</h2></div>
+        <article class="award-feature"><div class="award-year">2026</div><div><a class="award-certificate" href="assets/robocup-2026-public.webp" rel="noopener" target="_blank"><img alt="View RoboCup China second-prize certificate" loading="lazy" src="assets/robocup-2026-public.webp"/></a><div class="award-label">NATIONAL ROBOTICS COMPETITION</div>
+<h3><a href="https://www.caa.org.cn/article/191/6195.html">RoboCup China Open · Humanoid Soccer (Large)</a></h3>
+<p class="award-result"><a href="assets/robocup-2026-public.webp">National Second Prize</a> <span class="award-divider">/</span> Top 8 Nationwide</p>
+<p class="lead-role">Team Captain</p>
+<p class="details">Designed and developed core algorithms, including robot positioning and return-to-field logic. Used feedback from real-robot trials to tune movement speed and improve shooting performance. As captain, coordinated the team, organized practice and task assignments, and served as the point of contact with competition organizers.</p></div></article>
+<article class="award-feature"><div class="award-year">2025</div><div><a class="award-certificate" href="assets/mcm-finalist-2025-public.webp" rel="noopener" target="_blank"><img alt="View MCM Finalist certificate" loading="lazy" src="assets/mcm-finalist-2025-public.webp"/></a><div class="award-label">INTERNATIONAL MATHEMATICAL MODELING COMPETITION</div>
+<h3>MCM/ICM · Finalist Award</h3>
+<p class="award-result"><a href="https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/2025_MCM_Problem_C_Results.pdf#page=14">Jilin University’s sole Problem C Finalist · Top 2% in MCM</a></p>
+<p class="lead-role">Team Captain</p>
+<p class="details">As team captain for 2025 MCM Problem C, led problem decomposition and model formulation and designed and implemented the core algorithms. Focused on two questions: forecasting Olympic gold-medal counts and estimating the “great coach” effect. Used LSTM-based modeling for medal forecasting.</p></div></article>
+<p class="details">Report · <a href="https://mp.weixin.qq.com/s/TONbN0jL97cidkeUOd3OWg">Student competition coverage</a></p>
+<div class="leadership">
+<h3>Campus Experience</h3>
+<p><strong>Leadership</strong> · Served as class monitor, student counselor assistant, head of campus culture and publicity director of Jilin University’s Lenovo IDEA Club.</p>
+<p class="details">Report · <a href="https://mp.weixin.qq.com/s/-CR4iiOFx83Kbp5x8P1b0Q">Student counselor assistant feature</a></p>
+<p><strong>University honors</strong> · Selected for the Xinghuo Liaoyuan Student Program. Received multiple academic scholarships and honors as an outstanding student leader, outstanding student (school level), outstanding Youth League member and outstanding volunteer.</p>
+<h4>Other awards</h4>
+<ul class="awards">
+<li><time>2024</time><span>Third Prize, National College Student Mathematics Competition</span></li>
+<li><time>2024</time><span>Second Prize, Jilin Provincial Virtual Reality Competition; Merit Award, SuperMap Cup University GIS Competition, Application Development Track</span></li></ul></div></div></section>
+<section class="part" id="hobbies"><div class="section-head"><h2><span class="number" aria-hidden="true">07</span>Beyond Research</h2></div><div>
+<p>I play basketball and have competed in interdepartmental tournaments at Jilin University. Kyrie Irving is my favorite player.</p>
+<p class="details">Report · <a href="https://mp.weixin.qq.com/s/jBBe-aK7J_uYt_GGxvR-3g">Interdepartmental basketball coverage</a></p>
+<p>I enjoy singing and listening to R&amp;B and hip-hop.</p>
+<p>I love a good TV series. I’ve watched <em>Gotham</em>, <em>Shameless</em>, <em>Sherlock</em>, and <em>Breaking Bad</em>. For comedy, two of my favorites are <em>Friends</em> and <em>The Big Bang Theory</em>.</p></div></section>
+</div>
+
+<section id="origin" aria-labelledby="origin-title">
+ <div class="wrap">
+  <div class="section-head">
+   <h2 id="origin-title"><span class="number" aria-hidden="true">08</span>Where It Started</h2>
+   <span class="film-note">DUM-E &nbsp;/&nbsp; 2008</span>
+  </div>
+  <div class="story">
+    <figure class="story-frame">
+      <a class="still" href="https://www.youtube.com/watch?v=Mex-8bbIjEI&amp;t=62s" target="_blank" rel="noopener" aria-label="Watch the DUM-E scene on YouTube">
+       <img loading="lazy" width="1800" height="1012" src="assets/dume-reactor.jpg" alt="DUM-E offers Tony the glass case holding the arc reactor">
+      </a>
+      <figcaption>
+       <span>Iron Man (2008) · <a href="https://propstoreauction.com/lot-details/index/catalog/138/lot/28423">Propstore ↗</a></span>
+       <a class="watch" href="https://www.youtube.com/watch?v=Mex-8bbIjEI&amp;t=62s" target="_blank" rel="noopener"><svg class="ico i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9q0-1.7 1.5-.8l12 7q1.6.9 0 1.8l-12 7q-1.5.9-1.5-.8Z" fill="currentColor" stroke="none"/></svg>Watch scene<svg class="ico i-upRight" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+      </figcaption>
+    </figure>
+    <div class="story-copy">
+      <p class="moment">Tony can’t quite reach the arc reactor. <em>DUM-E hands it to him.</em></p>
+      <p>I love Marvel comics and films. As a kid watching <em>Iron Man</em>, I got my first glimpse of what I wanted robots to do.</p>
+      <p>I still want to build an arm like that for my desk, even if the first thing it learns is to pass me a glass of water while I’m coding.</p>
+    </div>
+  </div>
+  <div class="desk">
+  <button type="button" class="handoff" aria-label="Ask the arm for a glass of water">
+    <span class="request">Pass me a glass of water?<svg class="ico i-next" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+    <svg class="desk-arm" viewBox="0 0 254 130" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <defs>
+       <g id="bearing"><circle r="9" fill="var(--joint)"/><circle r="4.3"/><path d="M-1 0h2"/></g>
+       <g id="beam"><path fill="var(--shell)" d="M2-9 64-6V6L2 9Z"/><path d="M12-4 51-3 M13 4l28-1" opacity=".55"/></g>
+      </defs>
+      <path opacity=".45" d="M9 116H238m4 0h4M80 121h93m-120 0h20"/>
+      <path d="M178 116v-6h48v6M182 110l7-15h26l7 15M191 110h22M190 95l4-9h16l4 9" fill="var(--shell)"/>
+      <g class="upper" transform="translate(202 86) rotate(-92)"><use href="#beam"/><use href="#bearing"/></g>
+      <g class="lower" transform="translate(200 22) rotate(155)"><use href="#beam"/><use href="#bearing"/></g>
+      <g class="wrist" transform="translate(142 49)">
+        <use href="#bearing"/><path d="M-6 7v9H6V7M0 16v8m-12 10-3-8 5-4h20l5 4-3 8" fill="var(--joint)"/>
+        <path d="M-12 29h24l-3 26q-9 3-18 0Z" fill="var(--joint)"/>
+        <path fill="var(--water)" stroke="none" d="M-9 39q5-3 10-1t8 0L7.5 53q-7 2-15 0Z"/>
+        <path d="M-15 31v5h4m26-5v5h-4M-6 42l.8 6" stroke="var(--green)"/>
+      </g>
+      <g class="spark" stroke="var(--arc)"><path d="M49 39v10m-5-5h10m-16 9v6m-3-3h6M86 36v8m-4-4h8"/></g>
+    </svg>
+    <span class="reply" role="status"></span>
+  </button>
+  </div>
+ </div>
+</section>
 </main>
-<script>
-const languageSwitch = document.querySelector('.language-switch');
-languageSwitch.addEventListener('click', () => {
-  languageSwitch.hash = window.location.hash;
-});
-</script>
-<script src="site-like.js" defer></script>
-</body></html>
+<footer>
+ <div class="wrap">
+  <small>© 2026 Jiahang Bai</small>
+  <div class="address"><a href="mailto:baijh2323@mails.jlu.edu.cn">baijh2323@mails.jlu.edu.cn</a>
+  <button class="copy" aria-label="Copy email" hidden><svg class="ico i-copy" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><svg class="ico i-check" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button><span role="status"></span></div>
+  <div class="site-like" data-error-label="Couldn’t save your like. Try again?" data-liked-label="Thanks!" hidden="">
+<button aria-disabled="false" class="like-button" type="button">
+<span aria-hidden="true" class="like-heart">♡</span>
+<span aria-live="polite" class="like-label">Leave a like</span>
+<span class="like-count" hidden=""></span>
+</button>
+<span class="like-status" role="status"></span>
+</div>
+  <a class="back" href="#about" aria-label="Back to top"><svg class="ico i-up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+ </div>
+</footer>
+</body>
+</html>
